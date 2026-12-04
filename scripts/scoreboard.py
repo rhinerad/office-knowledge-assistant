@@ -94,6 +94,25 @@ def cloud_estimate(board):
                           "this as rough"}
 
 
+def search_recall():
+    """How often search put the right page in the passages given to the model (no model involved)."""
+    if not (config.INDEX / "qvecs.json").exists():
+        return None
+    from kb import retrieve
+    idx = retrieve.Index()
+    out = {}
+    for name, splits in (("trainval", ("train", "val")), ("test", ("test",))):
+        rows = [q for q in evalset.questions() if q["split"] in splits and q["kind"] in evalset.ANSWERABLE]
+        qv = evalset.query_vectors(rows)
+        found = 0
+        for q in rows:
+            hits, _, _ = idx.search(q["question"], config.STAFF[q["user"]][1], qvec=qv[q["id"]])
+            got = {(idx.docs[idx.chunks[h["chunk"]]["doc_id"]]["rel"], idx.chunks[h["chunk"]]["page"]) for h in hits}
+            found += all(any((g["doc"], p) in got for p in (g["pages"] or [1])) for g in q["gold"])
+        out[f"{name}_found"], out[f"{name}_n"] = found, len(rows)
+    return out
+
+
 def agreement():
     hand = evalset.load_jsonl(config.RESULTS / "handcheck.jsonl")
     if not hand:
@@ -167,6 +186,39 @@ def chart(board, est, path):
     fig.savefig(path, facecolor="white")
 
 
+def fill_readme(board, est, agree, table, search=None):
+    """Write the numbers into README.md: the table between <!--scoreboard--> markers, and every
+    <!--n:system.key-->value<!--/n--> span. So no number in the README is typed by hand."""
+    import re
+    path = config.ROOT / "README.md"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"(<!--scoreboard-->\n).*?(\n<!--/scoreboard-->)", lambda m: m.group(1) + table + m.group(2), text,
+                  flags=re.S)
+    extra = {"agree": agree or {}, "est": est or {}, "search": search or {},
+             "all": {"test_questions": len(evalset.questions("test")), "questions": len(evalset.questions()),
+                     "val_questions": len(evalset.questions("val")), "train_questions": len(evalset.questions("train"))}}
+    thr = json.loads((config.RESULTS / "thresholds.json").read_text(encoding="utf-8")) \
+        if (config.RESULTS / "thresholds.json").exists() else {}
+
+    def value(key):
+        sysname, field = key.split(".", 1)
+        src = board.get(sysname) or extra.get(sysname) or {}
+        if sysname == "thr":
+            src = {k: v["threshold"] for k, v in thr.items()}
+        if "." in field:
+            a, b = field.split(".", 1)
+            v = (src.get(a) or {}).get(b) if isinstance(src.get(a), dict) else None
+        else:
+            v = src.get(field)
+        return "?" if v is None else (f"{v:g}" if isinstance(v, (int, float)) else str(v))
+
+    text = re.sub(r"<!--n:([\w.]+)-->.*?<!--/n-->", lambda m: f"<!--n:{m.group(1)}-->{value(m.group(1))}<!--/n-->",
+                  text)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
 def fmt(v, unit=""):
     if v is None:
         return "n/a"
@@ -177,7 +229,8 @@ def main():
     board = {s: v for s in ORDER if (v := summarize(s))}
     est = cloud_estimate(board)
     agree = agreement()
-    out = {"systems": board, "cloud_estimate": est, "judge_agreement": agree,
+    search = search_recall()
+    out = {"systems": board, "cloud_estimate": est, "judge_agreement": agree, "search_recall": search,
            "test_questions": len(evalset.questions("test")), "prices_checked": PRICES_CHECKED}
     (config.RESULTS / "scoreboard.json").write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
 
@@ -212,6 +265,8 @@ def main():
     if agree:
         print(f"\nJudge agreement with hand check: {agree['agree']} of {agree['checked']}")
     chart(board, est, config.ROOT / "docs" / "scoreboard.png")
+
+    fill_readme(board, est, agree, "\n".join(md), search)
 
     best = board.get("large") or next(iter(board.values()))
     card = {"title": "Private office knowledge assistant",

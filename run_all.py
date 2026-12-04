@@ -6,6 +6,7 @@ The cloud column runs only when ALLOW_CLOUD=1 and ANTHROPIC_API_KEY are set; oth
 import argparse
 import os
 import subprocess
+from contextlib import nullcontext
 import sys
 from pathlib import Path
 
@@ -40,12 +41,21 @@ def main():
     a = ap.parse_args()
     if not CLOUD:
         print("== cloud column skipped (set ALLOW_CLOUD=1 and ANTHROPIC_API_KEY to include it)")
+    todo = [t for t in STEPS if a.fresh or not t[2] or not (ROOT / t[2]).exists()]
     for name, cmd, done in STEPS:
-        if done and not a.fresh and (ROOT / done).exists():
+        if (name, cmd, done) not in todo:
             print(f"== skip: {name} ({done} exists)")
-            continue
-        print(f"== {name}", flush=True)
-        subprocess.run(cmd, cwd=ROOT, check=True)
+    # Model steps hold the shared GPU lock once, for the whole run, so other jobs can't take the card in between.
+    sys.path.insert(0, str(ROOT))
+    from kb import llm
+    needs_gpu = any("answer_questions.py" in c[1] or "judge_answers.py" in c[1] for _, c, _ in todo)
+    env = dict(os.environ)
+    with (llm.gpu_lock("run_all") if needs_gpu else nullcontext()):
+        if needs_gpu:
+            env["KB_LOCK_HELD"] = "1"
+        for name, cmd, done in todo:
+            print(f"== {name}", flush=True)
+            subprocess.run(cmd, cwd=ROOT, check=True, env=env)
 
 
 if __name__ == "__main__":

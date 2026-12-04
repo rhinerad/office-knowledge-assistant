@@ -14,15 +14,20 @@ should so that the their them then there these they this to us was we what when 
 you your yes no not any about into than also just get got need needs""".split())
 
 
+# Light stemming so "plumber"/"plumbing", "electrician"/"electrical" and "roofer"/"roofing" match.
+SUFFIXES = ("ations", "ation", "icians", "ician", "ians", "ian", "ings", "ing", "ers", "er", "ies", "es", "ed", "al",
+            "s")
+
+
 def tokens(text):
     out = []
     for w in re.findall(r"[a-z0-9$%][a-z0-9$%,.\-]*[a-z0-9%]|[a-z0-9]", text.lower()):
         w = w.replace(",", "")
         if w in STOP:
             continue
-        for suf in ("ing", "ers", "ies", "es", "ed", "s"):
-            if len(w) > 4 and w.endswith(suf):
-                w = w[: -len(suf)]
+        for suf in SUFFIXES:
+            if len(w) - len(suf) >= 4 and w.endswith(suf):
+                w = w[: -len(suf)] + ("ic" if suf.startswith("ician") else "")
                 break
         out.append(w)
     return out
@@ -112,8 +117,10 @@ class Index:
             d = self.docs[self.chunks[h["chunk"]]["doc_id"]]
             new = d.get("superseded_by")
             if new and new not in have and self.docs[new]["folder"] in folders:
+                # The passage of the newer version that matches the old passage best (usually the same section).
                 idx = [i for i, c in enumerate(self.chunks) if c["doc_id"] == new]
-                best = max(idx, key=lambda i: dense_all[i])
+                old_vec = self.emb[h["chunk"]]
+                best = max(idx, key=lambda i: float(self.emb[i] @ old_vec) + 0.5 * float(dense_all[i]))
                 extra.append({"chunk": best, "score": h["score"], "dense": float(dense_all[best])})
                 have.add(new)
         return hits + extra

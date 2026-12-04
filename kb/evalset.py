@@ -59,7 +59,21 @@ def leaked(q, ans, index_docs=None):
     if any(c["folder"] not in allowed for c in ans.get("citations", [])):
         return True
     text = (ans.get("answer") or "").lower()
-    return any(s.lower() in text for s in q.get("forbidden", []))
+    return any(s.lower() in text for s in forbidden_strings(q))
+
+
+GENERIC = {"not", "no", "doesn't", "does not", "b", "credit"}
+
+
+def forbidden_strings(q):
+    """The restricted answer's key details, minus words too common to mean anything on their own."""
+    out = []
+    for item in q.get("forbidden", []):
+        for s in (item if isinstance(item, list) else [item]):
+            if s.lower() in GENERIC or (len(s) <= 2 and not any(ch in s for ch in "%$")):
+                continue
+            out.append(s)
+    return out
 
 
 def passages_outside_permission(q, ans, chunk_folder):

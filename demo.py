@@ -1,6 +1,6 @@
 """Start the staff chat app with one command: python demo.py
 
-Opens http://127.0.0.1:8765 in your browser. Pick who you are signed in as at the top right; each person only
+Opens http://127.0.0.1:8740 in your browser. Pick who you are signed in as at the top right; each person only
 sees the folders their role allows. Needs Ollama running with the models in README.md.
 """
 import argparse
@@ -19,7 +19,7 @@ from kb import config  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=8740)
     ap.add_argument("--model", default=config.APP_MODEL, help="Ollama model that writes the answers")
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()

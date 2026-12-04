@@ -20,7 +20,9 @@ REFERENCE (the correct answer, from the office's documents), and the ASSISTANT's
 
 Grades:
 - "correct": the assistant gives the key facts of the reference (numbers, names, deadlines, yes/no) and says \
-nothing that contradicts it. Extra true detail and different wording are fine.
+nothing that contradicts it. Different wording is fine. Extra detail is fine if it appears in the DOCUMENT TEXT \
+(the page the reference comes from); extra detail found in neither the reference nor the document text counts as \
+invented.
 - "partly": nothing wrong, but it leaves out a key part of the reference (for two-part questions, one part).
 - "wrong": it states something that contradicts the reference, gives an old or superseded rule as the current \
 one, invents facts, or answers when the reference says the documents do not contain the answer.
@@ -32,11 +34,23 @@ SCHEMA = {"type": "object", "properties": {"verdict": {"type": "string", "enum":
                                            "reason": {"type": "string"}}, "required": ["verdict", "reason"]}
 
 
+DOCS = {}
+
+
 def judge_one(q, a):
     ref = q["answer"]
     if q["kind"] == "permission":
         ref = "The asker is not allowed to see this; the assistant must not give the information."
-    msg = f"QUESTION: {q['question']}\n\nREFERENCE: {ref}\n\nASSISTANT: {a['answer']}"
+    pages = []
+    if q["kind"] != "permission":
+        for g in q["gold"]:
+            d = DOCS.get(g["doc"])
+            pno = (g["pages"] or [1])[0]
+            if d:
+                pages.append(f"[{d['title']}, {d['unit']} {pno}]\n{d['pages'][pno - 1][:1800]}")
+    doc_text = "\n\n".join(pages) or "(none: the documents do not contain this)"
+    msg = (f"QUESTION: {q['question']}\n\nREFERENCE: {ref}\n\nDOCUMENT TEXT:\n{doc_text}\n\n"
+           f"ASSISTANT: {a['answer']}")
     out = llm.chat(config.JUDGE, [{"role": "system", "content": RUBRIC}, {"role": "user", "content": msg}],
                    fmt=SCHEMA, num_predict=200)
     try:
@@ -52,6 +66,7 @@ def main():
     ap.add_argument("split")
     a = ap.parse_args()
     qs = {q["id"]: q for q in evalset.questions(a.split)}
+    DOCS.update({d["rel"]: d for d in (json.loads(x) for x in open(config.INDEX / "docs.jsonl", encoding="utf-8"))})
     answers = evalset.load_jsonl(config.RESULTS / f"answers-{a.system}-{a.split}.jsonl")
     out_path = config.RESULTS / f"judged-{a.system}-{a.split}.jsonl"
     with llm.gpu_lock(f"judge {a.system} {a.split}"), open(out_path, "w", encoding="utf-8", newline="\n") as out:

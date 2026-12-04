@@ -1,0 +1,15 @@
+{
+  "system": "large",
+  "model": "qwen3:14b",
+  "backend": "ollama",
+  "split": "train",
+  "threshold": 0.0,
+  "questions": 60,
+  "date": "2026-12-04",
+  "median_seconds": 0.78,
+  "mean_seconds": 0.9,
+  "in_tokens": 70032,
+  "out_tokens": 3103,
+  "gpu_watts_mean": 244.0,
+  "cloud_spend_usd": 0.0
+}

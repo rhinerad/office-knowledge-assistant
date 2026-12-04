@@ -7,7 +7,7 @@ DATA = ROOT / "data"
 DOCS = DATA / "docs"
 INDEX = DATA / "index"
 RESULTS = ROOT / "results"
-LOGS = ROOT / "logs"
+LOGS = Path(os.environ.get("KB_LOGS", ROOT / "logs"))
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 

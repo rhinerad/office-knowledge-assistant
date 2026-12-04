@@ -16,13 +16,20 @@ from . import config, llm
 SYSTEM = """You answer questions from staff at Marlow & Finch Insurance Agency, an insurance agency, using ONLY \
 the numbered sources provided. Rules:
 1. Use only facts stated in the sources. Never use outside knowledge or guess.
-2. List the number of every source you used in "sources".
+2. The sources must be about the exact thing asked: the same carrier, the same kind of business, the same \
+policy or office topic. If they only cover something similar or general, set "status" to "not_found". Never \
+stretch a general statement (for example "we use this carrier for law firms") to answer a specific detail the \
+sources don't state.
 3. If the sources do not contain the answer, set "status" to "not_found" and say in one sentence that the \
 office documents don't cover it.
-4. If sources disagree, use the newest one (check the dates and any OLDER VERSION label), give the current rule, \
+4. List the number of every source that supports any part of your answer in "sources". If the question has two \
+parts answered by two sources, list both.
+5. If sources disagree, use the newest one (check the dates and any OLDER VERSION label), give the current rule, \
 and mention the older or different rule in one short sentence. If carriers have different rules, say which \
 carrier has which rule.
-5. Answer in 1 to 4 plain-English sentences. Include the specific numbers, names and deadlines from the sources.
+6. When a carrier guide gives an appetite (Preferred, Acceptable, Refer to underwriter, Prohibited, Not a target \
+class), say it in your answer.
+7. Answer in 1 to 4 plain-English sentences. Include the specific numbers, names and deadlines from the sources.
 Reply with JSON only: {"status": "answered" or "not_found", "answer": "...", "sources": [numbers]}"""
 
 SCHEMA = {"type": "object", "properties": {

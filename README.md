@@ -1,0 +1,115 @@
+# Office knowledge assistant: answers from the office's own documents, with the page it came from
+
+Staff at a small insurance agency ask a question in plain English and get the answer from the office's own procedures, carrier guidelines and handbook, with the page it came from one click away. If the answer isn't in the documents it says so instead of guessing, it runs on one computer in the office, and each person only sees the folders their role allows.
+
+I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and 404 pages, and tested it on <!--n:all.test_questions-->?<!--/n--> staff questions that were never used to write the prompt or set the refusal threshold. I compared a small local model, a larger local model and a cloud model.
+
+> **Sample data.** Every document, person, carrier, phone number and policy rule here was invented by [scripts/generate_docs.py](scripts/generate_docs.py). Phone numbers use the 555-01xx range reserved for fiction, and web and email addresses use `example.com`. No real agency, carrier or client is described.
+
+![Scoreboard: right answer with the right source, confident wrong answers, and "not in the documents" answers](docs/scoreboard.png)
+
+## Results
+
+<!--n:all.test_questions-->?<!--/n--> held-out test questions, asked as the staff member who would really ask them: <!--n:large.answerable-->?<!--/n--> with an answer in the documents, <!--n:large.not_found_q-->?<!--/n--> with none, and <!--n:large.permission_q-->?<!--/n--> from someone without access to the folder the answer is in.
+
+<!--scoreboard-->
+<!--/scoreboard-->
+
+Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) from the answer and grade files in `results/`, not typed in. "Correct with the right source" means a judge model graded the answer correct **and** the answer cited the document and page the fact is on.
+
+**What this shows**
+
+<!--whatthisshows-->
+<!--/whatthisshows-->
+
+## Demo
+
+![Demo: a question with its source, a question the documents don't cover, a permission refusal, and the admin view](docs/demo.gif)
+
+The recording ([docs/demo.mp4](docs/demo.mp4)) shows the real app with the larger local model: a certificate question answered with the procedure page opened and the passage highlighted, a question the documents don't cover, the marketing assistant asking about pay (declined without showing anything from the HR folder), and the office manager flagging an answer and opening the admin view of unanswered questions.
+
+`results/replay/` holds 8 recorded question-and-answer pairs from the test run, with the cited page text, for a click-through without installing anything. One of them is a wrong answer, with what was done about it.
+
+## How it works
+
+```mermaid
+flowchart LR
+    D["Office files<br/>PDF, Word-style text, Excel,<br/>scans, meeting notes"] --> I["Ingest: read, OCR scans,<br/>split each page into passages,<br/>note dates and old versions"]
+    I --> X["Search index<br/>(keywords + meaning)<br/>re-checked every 30 s"]
+    U["Staff question<br/>+ who is asking"] --> P{"Search only the folders<br/>this person may open"}
+    X --> P
+    P -->|"best match too weak"| N["'Not in the documents'<br/>+ who to ask"]
+    P -->|"a folder they can't open<br/>matches much better"| R["'Not available to you'<br/>+ who to ask (no content)"]
+    P -->|"good matches"| M["Local model answers from<br/>the numbered passages only"]
+    M -->|"cites nothing"| N
+    M --> A["Answer + sources<br/>(click opens the page,<br/>passage highlighted)"]
+    A --> F["'This was wrong' button<br/>and admin view"]
+```
+
+1. **Documents** ([scripts/generate_docs.py](scripts/generate_docs.py)). 73 invented documents in five folders that act like a file share's permission groups: office procedures and training, carrier underwriting guidelines (four carriers, which disagree with each other, plus a superseded 2024 guide), the employee handbook, HR (pay and reviews: owner and office manager only), and price and commission sheets (owners, office manager and accounting). The messy ones are deliberate: a scanned memo and a faxed carrier notice that have to be read with OCR, an Excel sheet that is a year out of date, typed meeting notes that change a procedure the procedure document hasn't caught up with, and a forwarded email chain.
+2. **Ingest** ([kb/ingest.py](kb/ingest.py)). Each file is split into pages (sections for Markdown, sheets for Excel) and each page into passages that never cross a page, so every citation is a real page. The document's own date ("Revised", "Effective", a memo date) is read from the text. Two files that are versions of each other (same name, different year) are linked, and the older one is labelled as replaced. Only files that changed are read again; the app re-checks every 30 seconds and shows "dated" and "last indexed" for every document.
+3. **Permissions first** ([kb/retrieve.py](kb/retrieve.py)). Passages from folders the person can't open are removed before search scores anything, so restricted text never reaches the model. If a restricted folder matches the question much better than anything the person can see, the answer says so and names who to ask, without any of the content.
+4. **Search** combines keyword matching (BM25) with meaning matching (`embeddinggemma`, run on the CPU) and takes the best 6 passages. If an old version of a document turns up, the matching page of the current version is added too.
+5. **Answer** ([kb/answer.py](kb/answer.py)). The model gets only those passages, numbered, each with its document, page and date, and must reply with the passage numbers it used. An answer that cites nothing is never shown. If the best match scores below a threshold, the model isn't asked at all and the reply is "not in the documents" plus who to ask. That threshold was chosen on the <!--n:all.val_questions-->?<!--/n--> validation questions only (<!--n:thr.small-->?<!--/n--> for the small model, <!--n:thr.large-->?<!--/n--> for the larger one), using a rule set before testing: maximize right answers plus right refusals, minus two points for each confident wrong answer.
+6. **Grading** ([scripts/judge_answers.py](scripts/judge_answers.py)). `gemma4:12b`, from a different model family than the models it grades, compares each answer with the reference answer and the page it comes from. Code checks the citations exactly. Declines and leaks are scored by code, not by the judge.
+
+**Held out of tuning:** every question about one carrier (Bluewick Specialty) and every question about claims appears only in the test set, along with half of all the other questions.
+
+**Changed once after a first full run.** The first test run (kept in [results/first-run/](results/first-run/)) scored lower. Looking only at validation answers, I found three causes and fixed them: the judge marked true details from the page as invented because it saw only the short reference answer (it now also sees the page), word endings didn't match ("plumber" vs "plumbing contractors"), and the wrong page of the current Stonecrop guide was added when an old page was found. Then validation, the threshold and the test run were all redone. The test questions were not used to choose these fixes.
+
+## Quick start
+
+You need Python (tested on 3.12) and [Ollama](https://ollama.com). The evaluation needs an NVIDIA GPU; the chat app also works on a CPU, slowly.
+
+```bash
+git clone https://github.com/rhinerad/office-knowledge-assistant
+cd office-knowledge-assistant
+pip install -r requirements.txt
+ollama pull qwen3:14b && ollama pull qwen2.5:1.5b && ollama pull embeddinggemma && ollama pull gemma4:12b
+python demo.py                 # the staff chat app at http://127.0.0.1:8740
+```
+
+Pick who you are signed in as at the top right. Try the same question as Lena Hutchins (certificates), Kayla Ingram (marketing: handbook only) and Teresa Okafor (office manager: everything, plus the Admin link).
+
+**Re-run the evaluation:**
+
+```bash
+python run_all.py              # skips finished steps; delete results/ or pass --fresh to redo
+```
+
+The documents, questions and results are already in the repo. The search index (`data/index/`) is rebuilt on the first run (about 2 minutes on a CPU). Model names and the Ollama address are environment variables; [.env.example](.env.example) lists them. If other jobs share your GPU, set `GPU_LOCK_FILE` and every model step waits for the lock and holds it while it runs. Tests need no model: `python -m pytest tests`.
+
+**The cloud column** runs only when you set `ALLOW_CLOUD=1` and `ANTHROPIC_API_KEY`; it stops at `CLOUD_SPEND_CAP_USD` (default $10). Until then the scoreboard shows an estimated cost from the larger local model's prompt sizes, with the price checked on the vendor's page on the date in [kb/prices.py](kb/prices.py).
+
+## Limits
+
+- **The documents are tidier than a real office's.** They were written by a script, so the facts are stated clearly and consistently. The scan, the fax, the stale spreadsheet and the meeting notes add some mess, but a real shared drive has far more: duplicates, half-finished drafts, and policies nobody wrote down. These numbers compare the approaches; they don't predict accuracy at a real agency.
+- **It still gives some wrong answers with confidence**, even with the larger model (see the table). Answers are for staff to check against the cited page, which is why the page is one click away and there is a "this was wrong" button.
+- **Search misses some paraphrases.** On training and validation questions, search found the right page for <!--n:search.trainval_found-->?<!--/n--> of <!--n:search.trainval_n-->?<!--/n--> (and <!--n:search.test_found-->?<!--/n--> of <!--n:search.test_n-->?<!--/n--> test questions); when it misses, the model either declines or answers from a nearby page.
+- **"Sign in" is a drop-down.** The demo lets you pick who you are. A real install would use the office's Windows or Microsoft 365 sign-in, and the folder permissions would come from the file share.
+- **The refusal message reveals that a restricted folder probably has the answer** (for example "HR: pay and reviews"), though none of its content. An office that wants even that hidden can turn it off.
+- **The judge is another AI model.** I hand-checked a sample of its grades (agreement shown in [results/scoreboard.json](results/scoreboard.json)); Rhine should spot-check them too.
+- **Test set size.** <!--n:large.answerable-->?<!--/n--> answerable test questions: a difference of a few points between systems is noise.
+- **Speed and cost were measured on one PC** (RTX 5080) with the model already loaded and other jobs sharing the GPU. The local cost is electricity only (measured GPU draw plus an assumed 80 W for the rest of the PC at the 2024 Tennessee average price of 10.9 cents per kWh); it does not include the computer itself or setup and upkeep.
+
+## Layout
+
+```
+data/docs/        the invented documents, in permission folders (procedures, carriers, handbook, hr, accounting)
+data/facts.json   every fact a question depends on, with its document and page
+data/questions.jsonl   240 staff questions with kind, asker, reference answer and split
+kb/               ingest, search, answering, the chat app (kb/app.py, kb/static/)
+scripts/          one script per step, run in order by run_all.py; docgen/ writes the documents
+results/          answers, judge grades, thresholds, scoreboard, replay/, site_card.json
+docs/             chart and demo recording
+demo.py           starts the chat app
+tests/            fast checks that need no model
+```
+
+## Related
+
+- [soc-ticket-assistant](https://github.com/rhinerad/soc-ticket-assistant), [ai-email-triage-demo](https://github.com/rhinerad/ai-email-triage-demo) and [ai-document-extractor-demo](https://github.com/rhinerad/ai-document-extractor-demo): the same measuring approach on other office jobs.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

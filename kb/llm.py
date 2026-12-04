@@ -67,17 +67,25 @@ def gpu_lock(job):
 
     If another job holds it, wait. Without GPU_LOCK_FILE set, only checks that the card is not busy.
     """
+    if os.environ.get("KB_LOCK_HELD") == "1":        # a parent process (run_all.py) already holds the lock
+        yield
+        return
     lock = os.environ.get("GPU_LOCK_FILE")
     if lock:
         waited = False
-        while os.path.exists(lock):
-            if not waited:
-                print(f"GPU lock {lock} is held by another job; waiting...", flush=True)
-                waited = True
-            time.sleep(30)
-        with open(lock, "w", encoding="utf-8") as f:
-            json.dump({"plan": 4, "project": "office-knowledge-assistant", "job": job, "pid": os.getpid(),
-                       "started": dt.datetime.now().isoformat(timespec="seconds")}, f)
+        info = json.dumps({"plan": 4, "project": "office-knowledge-assistant", "job": job, "pid": os.getpid(),
+                           "started": dt.datetime.now().isoformat(timespec="seconds")})
+        while True:
+            try:                                   # create the lock atomically: fails if someone else has it
+                fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, info.encode())
+                os.close(fd)
+                break
+            except FileExistsError:
+                if not waited:
+                    print(f"GPU lock {lock} is held by another job; waiting...", flush=True)
+                    waited = True
+                time.sleep(5)
     elif shutil.which("nvidia-smi"):
         out = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"],
                              capture_output=True, text=True).stdout.strip().splitlines()
