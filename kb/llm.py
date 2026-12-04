@@ -12,8 +12,8 @@ import urllib.request
 from . import config
 
 
-def _post(path, body, timeout=900):
-    req = urllib.request.Request(config.OLLAMA_URL + path, data=json.dumps(body).encode(),
+def _post(path, body, timeout=900, base=None):
+    req = urllib.request.Request((base or config.OLLAMA_URL) + path, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
@@ -37,7 +37,7 @@ def embed(texts, batch=32):
     vecs = []
     for i in range(0, len(texts), batch):
         out = _post("/api/embed", {"model": config.EMBED, "input": texts[i:i + batch], "keep_alive": "20m",
-                                   "options": {"num_gpu": 0}})
+                                   "options": {"num_gpu": 0}}, base=config.EMBED_URL)
         vecs += out["embeddings"]
     return vecs
 

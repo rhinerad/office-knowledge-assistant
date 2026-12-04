@@ -10,6 +10,9 @@ RESULTS = ROOT / "results"
 LOGS = Path(os.environ.get("KB_LOGS", ROOT / "logs"))
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+# Where search embeddings go. On a shared machine, point this at a CPU-only Ollama so embedding calls never
+# unload the model another job has on the graphics card.
+EMBED_URL = os.environ.get("EMBED_URL", OLLAMA_URL)
 
 # The two local models compared, and the model the chat app uses by default.
 SMALL = os.environ.get("SMALL_MODEL", "qwen2.5:1.5b")
