@@ -44,12 +44,40 @@ def embed(texts, batch=32):
 
 # ----------------------------------------------------------------------------- cloud (opt-in only)
 def cloud_allowed():
-    return os.environ.get("ALLOW_CLOUD") == "1" and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    if os.environ.get("ALLOW_CLOUD") != "1":
+        return False
+    return config.CLOUD_VIA == "claude_code" and bool(shutil.which("claude")) or         bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def claude_code_chat(model, system, user, timeout=300):
+    """One question through the Claude Code command line in print mode: no tools, no saved session, run in an
+    empty temporary folder so no project files are read. Cost comes from its reported token counts."""
+    import tempfile
+    from .prices import cost_from_usage
+    with tempfile.TemporaryDirectory(prefix="kb-cloud-") as d:
+        sp = os.path.join(d, "system.txt")
+        with open(sp, "w", encoding="utf-8") as f:
+            f.write(system)
+        cmd = [shutil.which("claude"), "-p", "--model", model, "--output-format", "json", "--system-prompt-file", sp,
+               "--tools", "", "--no-session-persistence", "--strict-mcp-config"]
+        t0 = time.perf_counter()
+        r = subprocess.run(cmd, input=user, capture_output=True, text=True, encoding="utf-8", cwd=d, timeout=timeout)
+        secs = time.perf_counter() - t0
+    out = json.loads(r.stdout)
+    if out.get("is_error"):
+        raise RuntimeError(f"claude -p failed: {out.get('result')}")
+    u = out["usage"]
+    prompt = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+    return {"text": out["result"], "seconds": secs, "in_tokens": prompt, "out_tokens": u.get("output_tokens", 0),
+            "cost_usd": cost_from_usage(model, u), "usage": {k: u.get(k) for k in (
+                "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}}
 
 
 def cloud_chat(model, system, user, max_tokens=600):
     if not cloud_allowed():
-        raise RuntimeError("Cloud calls are off. Set ALLOW_CLOUD=1 and ANTHROPIC_API_KEY to enable them.")
+        raise RuntimeError("Cloud calls are off. Set ALLOW_CLOUD=1 (and see CLOUD_VIA in .env.example).")
+    if config.CLOUD_VIA == "claude_code":
+        return claude_code_chat(model, system, user, timeout=max_tokens and 300)
     import anthropic
     client = anthropic.Anthropic()
     t0 = time.perf_counter()

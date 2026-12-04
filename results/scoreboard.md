@@ -1,4 +1,4 @@
-| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud (claude-sonnet-5-5) |
+| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud (claude-haiku-5-5) |
 |---|---|---|---|
 | **Correct with the right source cited** | **22.6%** (19 of 84) | **84.5%** (71 of 84) | not run yet |
 | ...answer correct, any source | 22.6% | 86.9% | not run yet |
@@ -13,4 +13,4 @@
 | Declined questions outside the asker's folders | 12 of 12 | 11 of 12 | not run yet |
 | Used the current version when an old one exists | 1 of 4 | 4 of 4 | not run yet |
 | Seconds per answer (median; refusals below the threshold skip the model) | 0 s | 0.81 s | not run yet |
-| Cost per 1,000 questions | $0.00 | $0.01 | about $2.54 (estimate) |
+| Cost per 1,000 questions | $0.00 | $0.01 | about $0.13 (estimate) |

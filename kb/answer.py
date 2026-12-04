@@ -114,6 +114,7 @@ def ask(index, question, user, model=None, threshold=0.0, backend="ollama", k=No
             seen.add(s)
             cites.append(citation(index, index.chunks[hits[s - 1]["chunk"]]))
     res = base | {"raw": out["text"], "in_tokens": out["in_tokens"], "out_tokens": out["out_tokens"],
+                  "cost_usd": out.get("cost_usd"), "usage": out.get("usage"),
                   "model_seconds": round(out["seconds"], 3), "seconds": round(time.perf_counter() - t0, 3)}
     if status == "answered" and cites:
         return res | {"status": "answered", "answer": answer, "citations": cites}

@@ -27,7 +27,7 @@ def main():
     sysdef = evalset.SYSTEMS[a.system]
     model, backend = sysdef["model"](), sysdef["backend"]
     if backend == "cloud" and not llm.cloud_allowed():
-        sys.exit("Cloud run skipped: set ALLOW_CLOUD=1 and ANTHROPIC_API_KEY (needs the owner's OK; see README).")
+        sys.exit("Cloud run skipped: set ALLOW_CLOUD=1 (needs the owner's OK; see README and .env.example).")
     threshold = 0.0
     if a.split == "test":
         th = json.loads((config.RESULTS / "thresholds.json").read_text(encoding="utf-8"))
@@ -49,7 +49,7 @@ def main():
                 res = {"id": r["id"], "kind": r["kind"], "heldout": r["heldout"], **res}
                 out.write(json.dumps(res, ensure_ascii=False) + "\n")
                 if backend == "cloud":
-                    spend += cloud_cost(model, res["in_tokens"], res["out_tokens"])
+                    spend += res.get("cost_usd") or cloud_cost(model, res["in_tokens"], res["out_tokens"])
                 print(f"{i:3d}/{len(rows)} {a.system:5s} {r['kind']:10s} {res['status']:10s} "
                       f"{res['seconds']:5.1f}s  {r['question'][:60]}", flush=True)
                 if spend >= config.CLOUD_SPEND_CAP_USD:
@@ -61,7 +61,8 @@ def main():
             "median_seconds": round(statistics.median(x["seconds"] for x in ans), 2),
             "mean_seconds": round(statistics.mean(x["seconds"] for x in ans), 2),
             "in_tokens": sum(x["in_tokens"] for x in ans), "out_tokens": sum(x["out_tokens"] for x in ans),
-            "gpu_watts_mean": pm.mean_watts, "cloud_spend_usd": round(spend, 4)}
+            "gpu_watts_mean": pm.mean_watts, "cloud_spend_usd": round(spend, 4),
+            "cloud_via": config.CLOUD_VIA if backend == "cloud" else None}
     (config.RESULTS / f"run-{a.system}-{a.split}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(json.dumps(meta, indent=2))
 

@@ -19,8 +19,10 @@ APP_MODEL = os.environ.get("APP_MODEL", LARGE)
 EMBED = os.environ.get("EMBED_MODEL", "embeddinggemma")
 # The judge comes from a different model family than the models it grades (Qwen and Claude).
 JUDGE = os.environ.get("JUDGE_MODEL", "gemma4:12b")
-# The cloud column. Runs only when ALLOW_CLOUD=1 and ANTHROPIC_API_KEY are set (see README).
-CLOUD = os.environ.get("CLOUD_MODEL", "claude-sonnet-5-5")
+# The cloud column. Runs only when ALLOW_CLOUD=1. CLOUD_VIA=claude_code (default) sends each question through the
+# Claude Code command line (`claude -p`, signed-in subscription); CLOUD_VIA=api uses ANTHROPIC_API_KEY instead.
+CLOUD = os.environ.get("CLOUD_MODEL", "claude-haiku-5-5")
+CLOUD_VIA = os.environ.get("CLOUD_VIA", "claude_code")
 CLOUD_SPEND_CAP_USD = float(os.environ.get("CLOUD_SPEND_CAP_USD", "10"))
 
 SEED = int(os.environ.get("SEED", "7"))

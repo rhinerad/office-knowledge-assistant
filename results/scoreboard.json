@@ -91,9 +91,9 @@
   },
   "cloud_estimate": {
     "label": "Cloud model (not run yet)",
-    "model": "claude-sonnet-5-5",
-    "cost_per_1000_estimate": 2.54,
-    "cost_basis": "estimate: Claude Sonnet 5.5 list price (2026-12-04) x the larger local model's average prompt and answer length; Claude counts tokens differently, so treat this as rough"
+    "model": "claude-haiku-5-5",
+    "cost_per_1000_estimate": 0.13,
+    "cost_basis": "estimate: Claude Haiku 5.5 list price (2026-12-04) x the larger local model's average prompt and answer length; Claude counts tokens differently, so treat this as rough"
   },
   "judge_agreement": {
     "checked": 40,

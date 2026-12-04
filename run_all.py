@@ -1,7 +1,7 @@
 """One command for the whole evaluation: python run_all.py
 
 Steps that already have output are skipped, so you can stop and re-run. Pass --fresh to redo everything.
-The cloud column runs only when ALLOW_CLOUD=1 and ANTHROPIC_API_KEY are set; otherwise it is skipped.
+The cloud column runs only when ALLOW_CLOUD=1 is set (see CLOUD_VIA in .env.example); otherwise it is skipped.
 """
 import argparse
 import os
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY = sys.executable
-CLOUD = os.environ.get("ALLOW_CLOUD") == "1" and bool(os.environ.get("ANTHROPIC_API_KEY"))
+CLOUD = os.environ.get("ALLOW_CLOUD") == "1"
 
 STEPS = [
     ("write the invented documents", [PY, "scripts/generate_docs.py"], "data/facts.json"),
@@ -40,7 +40,7 @@ def main():
     ap.add_argument("--fresh", action="store_true")
     a = ap.parse_args()
     if not CLOUD:
-        print("== cloud column skipped (set ALLOW_CLOUD=1 and ANTHROPIC_API_KEY to include it)")
+        print("== cloud column skipped (set ALLOW_CLOUD=1 to include it; it costs money or subscription usage)")
     todo = [t for t in STEPS if a.fresh or not t[2] or not (ROOT / t[2]).exists()]
     for name, cmd, done in STEPS:
         if (name, cmd, done) not in todo:

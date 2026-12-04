@@ -13,7 +13,7 @@ I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and
 <!--n:all.test_questions-->120<!--/n--> held-out test questions, asked as the staff member who would really ask them: <!--n:large.answerable-->84<!--/n--> with an answer in the documents, <!--n:large.not_found_q-->24<!--/n--> with none, and <!--n:large.permission_q-->12<!--/n--> from someone without access to the folder the answer is in.
 
 <!--scoreboard-->
-| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud (claude-sonnet-5-5) |
+| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud (claude-haiku-5-5) |
 |---|---|---|---|
 | **Correct with the right source cited** | **22.6%** (19 of 84) | **84.5%** (71 of 84) | not run yet |
 | ...answer correct, any source | 22.6% | 86.9% | not run yet |
@@ -28,7 +28,7 @@ I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and
 | Declined questions outside the asker's folders | 12 of 12 | 11 of 12 | not run yet |
 | Used the current version when an old one exists | 1 of 4 | 4 of 4 | not run yet |
 | Seconds per answer (median; refusals below the threshold skip the model) | 0 s | 0.81 s | not run yet |
-| Cost per 1,000 questions | $0.00 | $0.01 | about $2.54 (estimate) |
+| Cost per 1,000 questions | $0.00 | $0.01 | about $0.13 (estimate) |
 <!--/scoreboard-->
 
 Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) from the answer and grade files in `results/`, not typed in. "Correct with the right source" means a judge model graded the answer correct **and** the answer cited the document and page the fact is on.
@@ -41,7 +41,7 @@ Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) 
 - **It is still wrong sometimes, with confidence:** <!--n:large.confidently_wrong-->7<!--/n--> of <!--n:large.questions-->120<!--/n--> test answers. Most are questions that need two documents or two carriers compared, where it scores lower (see the table). One used an out-of-date spreadsheet instead of the current carrier guide; the replay shows that case and what was done about it. This is why every answer shows its sources and their dates.
 - **The small model isn't safe here.** `qwen2.5:1.5b` got <!--n:small.correct_with_source-->22.6<!--/n-->% right. Its refusal threshold, set on validation questions, had to be so strict to keep its wrong answers down that it declined <!--n:small.declined_answerable-->60<!--/n--> of <!--n:small.answerable-->84<!--/n--> questions it could have answered. It never leaks, but it isn't useful. This matches my [SOC demo](https://github.com/rhinerad/soc-ticket-assistant): for some jobs the small model is enough, for this one it is not.
 - **Search and the judge mattered as much as the model.** The first full run of the same model scored <!--n:firstrun.correct_with_source-->50<!--/n-->% with <!--n:firstrun.confidently_wrong-->12<!--/n--> confident wrong answers. Fixing word matching in search, adding the right page of the current guide when an old one turns up, and giving the judge the source page took it to the number above. Most of the work in a project like this is in the plumbing, not the model.
-- **Cloud:** the same pipeline runs against Claude Sonnet 5.5 once a key is supplied. From the larger local model's prompt sizes it would cost about $<!--n:est.cost_per_1000_estimate-->2.54<!--/n--> per 1,000 questions at list price, against about $<!--n:large.cost_per_1000-->0.009<!--/n--> of electricity locally. The cloud column hasn't been run yet, so I make no claim about its accuracy.
+- **Cloud:** the same pipeline can run against Claude Haiku 5.5, sending each question through the Claude Code command line (`claude -p`) rather than the raw API. From the larger local model's prompt sizes it would cost about $<!--n:est.cost_per_1000_estimate-->0.13<!--/n--> per 1,000 questions at list price, against about $<!--n:large.cost_per_1000-->0.009<!--/n--> of electricity locally. Claude Code adds its own setup text to every call, so the measured cost will be higher than this estimate. The cloud column hasn't been run yet (it is waiting for Rhine's go-ahead in this session), so I make no claim about its accuracy.
 
 ## Demo
 
@@ -107,7 +107,7 @@ python run_all.py              # skips finished steps; delete results/ or pass -
 
 The documents, questions and results are already in the repo. The search index (`data/index/`) is rebuilt on the first run (about 2 minutes on a CPU). Model names and the Ollama address are environment variables; [.env.example](.env.example) lists them. If other jobs share your GPU, set `GPU_LOCK_FILE` and every model step waits for the lock and holds it while it runs. Tests need no model: `python -m pytest tests`.
 
-**The cloud column** runs only when you set `ALLOW_CLOUD=1` and `ANTHROPIC_API_KEY`; it stops at `CLOUD_SPEND_CAP_USD` (default $10). Until then the scoreboard shows an estimated cost from the larger local model's prompt sizes, with the price checked on the vendor's page on the date in [kb/prices.py](kb/prices.py).
+**The cloud column** runs only when you set `ALLOW_CLOUD=1`. By default it sends each test question through the Claude Code command line (`claude -p --model claude-haiku-5-5`, no tools, run in an empty folder) on the signed-in account; set `CLOUD_VIA=api` and `ANTHROPIC_API_KEY` to use the API instead. Cost is computed from the token counts Claude reports, at list price, and the run stops at `CLOUD_SPEND_CAP_USD` (default $10). Only the invented documents are sent. Until then the scoreboard shows an estimated cost from the larger local model's prompt sizes, with the price checked on the vendor's page on the date in [kb/prices.py](kb/prices.py).
 
 ## Limits
 
