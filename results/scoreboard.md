@@ -12,5 +12,5 @@
 | Restricted passages sent to the model | 0 | 0 | not run yet |
 | Declined questions outside the asker's folders | 12 of 12 | 11 of 12 | not run yet |
 | Used the current version when an old one exists | 1 of 4 | 4 of 4 | not run yet |
-| Seconds per answer (median) | 0 s | 0.81 s | not run yet |
+| Seconds per answer (median; refusals below the threshold skip the model) | 0 s | 0.81 s | not run yet |
 | Cost per 1,000 questions | $0.00 | $0.01 | about $2.54 (estimate) |
