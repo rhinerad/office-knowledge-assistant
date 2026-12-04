@@ -101,11 +101,11 @@ def gpu_lock(job):
     lock = os.environ.get("GPU_LOCK_FILE")
     if lock:
         waited = False
-        info = json.dumps({"plan": 4, "project": "office-knowledge-assistant", "job": job, "pid": os.getpid(),
-                           "started": dt.datetime.now().isoformat(timespec="seconds")})
         while True:
             try:                                   # create the lock atomically: fails if someone else has it
                 fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                info = json.dumps({"plan": 4, "project": "office-knowledge-assistant", "job": job,
+                                   "pid": os.getpid(), "started": dt.datetime.now().isoformat(timespec="seconds")})
                 os.write(fd, info.encode())
                 os.close(fd)
                 break
