@@ -31,7 +31,14 @@ Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) 
 
 ![Demo: a question with its source, a question the documents don't cover, a permission refusal, and the admin view](docs/demo.gif)
 
-The recording ([docs/demo.mp4](docs/demo.mp4)) shows the real app with the larger local model: a certificate question answered with the procedure page opened and the passage highlighted, a question the documents don't cover, the marketing assistant asking about pay (declined without showing anything from the HR folder), and the office manager flagging an answer and opening the admin view of unanswered questions.
+The recording ([docs/demo.mp4](docs/demo.mp4), about 90 seconds, played at 1.3x) shows the real app with the larger local model, made by [scripts/record_demo.py](scripts/record_demo.py):
+
+1. A certificate question, answered with the procedure page opened and the passage highlighted.
+2. A question the documents don't cover ("not in the documents", plus who to ask).
+3. The marketing assistant asking about pay: declined, with nothing shown from the HR folder.
+4. The office manager asking about a remodeling contractor and getting a **wrong** answer that cites an out-of-date spreadsheet. She presses "This was wrong" with a note, then opens the admin view, which lists unanswered and flagged questions.
+
+The answer times on screen (up to about 30 seconds) are real but not typical. Other projects were using the same graphics card while it was recorded. The measured median is in the table above.
 
 `results/replay/` holds 8 recorded question-and-answer pairs from the test run, with the cited page text, for a click-through without installing anything. One of them is a wrong answer, with what was done about it.
 
