@@ -40,7 +40,7 @@
   "seconds": 1.346,
   "model": "qwen3:14b",
   "judge": "wrong",
-  "judge_reason": "The assistant incorrectly states that Stonecrop is 'Acceptable', whereas the reference states it must be referred to the underwriter.",
+  "judge_reason": "The assistant states Stonecrop is 'Acceptable' based on a 2025 matrix, but the 2026 reference and document text state Stonecrop appetite is 'Refer to underwriter'.",
   "reference_answer": "Bluewick appetite for general contractors - residential remodeling: Acceptable. Annual revenue up to $10,000,000. Subcontracted cost may not exceed 70%. Stonecrop appetite for general contractors - residential remodeling: Refer to underwriter.",
   "what_was_done": {
     "what_went_wrong": "The answer said Stonecrop finds remodeling contractors Acceptable. It cited the 'Carrier contacts and appetite matrix' spreadsheet, last updated 2025-03-04, which still shows the 2024 Stonecrop rule. The current Stonecrop guide (2026) says Refer to underwriter.",

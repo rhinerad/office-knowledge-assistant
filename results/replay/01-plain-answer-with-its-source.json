@@ -26,7 +26,7 @@
   "seconds": 0.649,
   "model": "qwen3:14b",
   "judge": "correct",
-  "judge_reason": "The assistant accurately provided the correct retention period from the reference.",
+  "judge_reason": "The assistant accurately provided the 7-year retention period specified in the reference.",
   "reference_answer": "7 years after the last policy ends.",
   "what_was_done": null,
   "recorded_from": "results/answers-large-test.jsonl"

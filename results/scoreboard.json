@@ -5,10 +5,10 @@
       "model": "qwen2.5:1.5b",
       "questions": 120,
       "answerable": 84,
-      "correct_with_source": 22.6,
-      "correct_with_source_n": 19,
-      "correct_any_source": 22.6,
-      "partly": 1,
+      "correct_with_source": 21.4,
+      "correct_with_source_n": 18,
+      "correct_any_source": 21.4,
+      "partly": 2,
       "declined_answerable": 60,
       "confidently_wrong": 4,
       "not_found_q": 24,
@@ -20,7 +20,7 @@
       "current_q": 4,
       "current_right": 1,
       "heldout_q": 35,
-      "heldout_correct_with_source": 25.7,
+      "heldout_correct_with_source": 22.9,
       "median_seconds": 0.0,
       "mean_seconds": 0.05,
       "in_tokens_per_q": 279,
@@ -38,7 +38,7 @@
         },
         "conflict": {
           "n": 18,
-          "correct_with_source": 16.7
+          "correct_with_source": 11.1
         }
       },
       "cost_per_1000": 0.0,
@@ -52,9 +52,9 @@
       "correct_with_source": 84.5,
       "correct_with_source_n": 71,
       "correct_any_source": 86.9,
-      "partly": 1,
+      "partly": 2,
       "declined_answerable": 5,
-      "confidently_wrong": 7,
+      "confidently_wrong": 6,
       "not_found_q": 24,
       "said_not_found": 23,
       "permission_q": 12,
@@ -93,12 +93,12 @@
       "model": "claude-haiku-5-5",
       "questions": 120,
       "answerable": 84,
-      "correct_with_source": 75.0,
-      "correct_with_source_n": 63,
-      "correct_any_source": 75.0,
-      "partly": 1,
+      "correct_with_source": 84.5,
+      "correct_with_source_n": 71,
+      "correct_any_source": 84.5,
+      "partly": 0,
       "declined_answerable": 4,
-      "confidently_wrong": 16,
+      "confidently_wrong": 9,
       "not_found_q": 24,
       "said_not_found": 24,
       "permission_q": 12,
@@ -108,7 +108,7 @@
       "current_q": 4,
       "current_right": 4,
       "heldout_q": 35,
-      "heldout_correct_with_source": 71.4,
+      "heldout_correct_with_source": 80.0,
       "median_seconds": 3.31,
       "mean_seconds": 4.62,
       "in_tokens_per_q": 2581,
@@ -118,7 +118,7 @@
       "by_kind": {
         "single": {
           "n": 48,
-          "correct_with_source": 79.2
+          "correct_with_source": 91.7
         },
         "two_doc": {
           "n": 18,
@@ -126,7 +126,7 @@
         },
         "conflict": {
           "n": 18,
-          "correct_with_source": 72.2
+          "correct_with_source": 83.3
         }
       },
       "cost_per_1000": 0.43,
@@ -135,10 +135,17 @@
   },
   "cloud_estimate": null,
   "judge_agreement": {
-    "checked": 40,
-    "agree": 39,
-    "agreement_pct": 97.5,
+    "checked": 60,
+    "agree": 58,
+    "agreement_pct": 96.7,
     "disagreements": [
+      {
+        "id": "Q111",
+        "system": "large",
+        "judge": "partly",
+        "hand": "wrong",
+        "note": "says the quote time isn't in the documents; it is (3 or 5 business days)"
+      },
       {
         "id": "Q115",
         "system": "large",

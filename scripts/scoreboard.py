@@ -196,8 +196,15 @@ def fill_readme(board, est, agree, table, search=None):
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"(<!--scoreboard-->\n).*?(<!--/scoreboard-->)", lambda m: m.group(1) + table + "\n" + m.group(2), text,
                   flags=re.S)
+    changed = {}
+    for s in ORDER:
+        old = {j["id"]: j["verdict"] for j in evalset.load_jsonl(
+            config.RESULTS / "judge-before-cited-passages" / f"judged-{s}-test.jsonl")}
+        new = {j["id"]: j["verdict"] for j in evalset.load_jsonl(config.RESULTS / f"judged-{s}-test.jsonl")}
+        if old and new:
+            changed[s] = sum(old[k] != new.get(k) for k in old)
     first = config.RESULTS / "first-run" / "scoreboard.json"
-    extra = {"agree": agree or {}, "est": est or {}, "search": search or {},
+    extra = {"agree": agree or {}, "est": est or {}, "search": search or {}, "regraded": changed,
              "firstrun": json.loads(first.read_text(encoding="utf-8"))["systems"]["large"] if first.exists() else {},
              "all": {"test_questions": len(evalset.questions("test")), "questions": len(evalset.questions()),
                      "val_questions": len(evalset.questions("val")), "train_questions": len(evalset.questions("train"))}}

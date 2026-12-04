@@ -54,7 +54,7 @@
   "seconds": 1.4,
   "model": "qwen3:14b",
   "judge": "correct",
-  "judge_reason": "The assistant correctly identifies the conditions for Ironbridge and the prohibition for Bluewick.",
+  "judge_reason": "The assistant correctly identified that Ironbridge requires underwriting review with specific conditions and that Bluewick prohibits the class.",
   "reference_answer": "Ironbridge appetite for roofing contractors: Refer to underwriter. Residential re-roofing up to 2 stories only, with a written fall protection program. Bluewick appetite for roofing contractors: Prohibited. Bluewick does not write roofing contractors of any kind.",
   "what_was_done": null,
   "recorded_from": "results/answers-large-test.jsonl"

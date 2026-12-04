@@ -40,7 +40,7 @@
   "seconds": 1.195,
   "model": "qwen3:14b",
   "judge": "correct",
-  "judge_reason": "The assistant correctly identifies the need to check the endorsement tab, the specific reviewers, and the requirement for review.",
+  "judge_reason": "The assistant correctly identifies the need to check the endorsement tab and the specific reviewers (Monica Ruelas and Jared Pickett).",
   "reference_answer": "Only if the policy has an additional insured endorsement covering them; check the Endorsements tab. Monica Ruelas reviews them (Jared Pickett if she is out), effective October 1, 2026.",
   "what_was_done": null,
   "recorded_from": "results/answers-large-test.jsonl"
