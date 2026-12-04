@@ -1,0 +1,120 @@
+{"id": "Q001", "verdict": "correct", "reason": "The assistant correctly identifies the maximum GL limits and includes relevant details from the document text."}
+{"id": "Q002", "verdict": "correct", "reason": "The assistant correctly identifies the preferred appetite, the exclusion of animal bailee liability, and the specific limits and requirements from the document."}
+{"id": "Q003", "verdict": "correct", "reason": "The assistant correctly identifies both restrictions mentioned in the reference."}
+{"id": "Q007", "verdict": "correct", "reason": "The assistant correctly identifies that the appetite is acceptable and includes all relevant details from the document text."}
+{"id": "Q008", "verdict": "correct", "reason": "The assistant correctly identifies the specific GL limits and includes additional relevant details from the document text."}
+{"id": "Q009", "verdict": "correct", "reason": "The assistant correctly identifies all required documents and accurately notes that photos and narratives are optional but helpful."}
+{"id": "Q010", "verdict": "wrong", "reason": "The assistant included information about a 2024 guide that is not present in the provided document text."}
+{"id": "Q014", "verdict": "correct", "reason": "The assistant correctly identifies both the license requirement and the 15 psi limit for boiler work."}
+{"id": "Q015", "verdict": "correct", "reason": "The assistant correctly identifies the 10-foot excavation limit specified in the reference."}
+{"id": "Q018", "verdict": "wrong", "reason": "The assistant claims Ironbridge has a 'classes never written' list for fireworks, which is not mentioned in the provided document text."}
+{"id": "Q021", "verdict": "correct", "reason": "The assistant correctly identifies both the background check requirement and the $25,000 bond amount."}
+{"id": "Q022", "verdict": "correct", "reason": "The assistant correctly identifies the appetite as acceptable and includes the specific conditions and eligibility requirements from the document."}
+{"id": "Q023", "verdict": "correct", "reason": "The assistant correctly identifies both the 1:00 a.m. closing time and the liquor liability requirement."}
+{"id": "Q024", "verdict": "correct", "reason": "The assistant provided all the required documents listed in the reference and included additional relevant details from the document text."}
+{"id": "Q025", "verdict": "wrong", "reason": "The assistant included information about an older 2024 guide that is not present in the provided document text."}
+{"id": "Q028", "verdict": "wrong", "reason": "The assistant includes information about the 2024 guide which is not present in the provided document text."}
+{"id": "Q029", "verdict": "correct", "reason": "The assistant correctly identifies the $75 limit and the requirement to report larger gifts to Diane."}
+{"id": "Q033", "verdict": "wrong", "reason": "The assistant included extra information about electrical contractors that is not present in the provided document text."}
+{"id": "Q037", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q044", "verdict": "correct", "reason": "The assistant correctly identifies the limit of 25 power units and includes the relevant context from the document."}
+{"id": "Q045", "verdict": "correct", "reason": "The assistant correctly identifies the 7-year retention period after the last policy ends."}
+{"id": "Q046", "verdict": "correct", "reason": "The assistant correctly includes all key facts from the reference and document text."}
+{"id": "Q047", "verdict": "correct", "reason": "The assistant accurately provided both the home and auto discount percentages from the reference."}
+{"id": "Q048", "verdict": "wrong", "reason": "The assistant's first sentence contradicts the reference and its own subsequent explanation."}
+{"id": "Q053", "verdict": "correct", "reason": "The assistant correctly identifies the 2:00 p.m. cutoff and the 10:00 a.m. next business day deadline."}
+{"id": "Q054", "verdict": "wrong", "reason": "The assistant invented a previous rule (21 days) that is not present in the document text."}
+{"id": "Q056", "verdict": "correct", "reason": "The assistant correctly identifies the 60-day rule and the discrepancy with SOP-03 as stated in the reference and document."}
+{"id": "Q057", "verdict": "correct", "reason": "The assistant correctly identifies the pay rate and the requirement for prior approval as stated in the document."}
+{"id": "Q058", "verdict": "correct", "reason": "The assistant provided the correct name and phone number as specified in the reference."}
+{"id": "Q062", "verdict": "correct", "reason": "The assistant correctly identifies the requirements for wood stoves and includes relevant extra detail from the document text."}
+{"id": "Q063", "verdict": "correct", "reason": "The assistant correctly identifies the 2-week notice period and includes relevant details from the document text."}
+{"id": "Q064", "verdict": "correct", "reason": "The assistant correctly identifies that sick days are separate from PTO and includes extra details found in the document text."}
+{"id": "Q066", "verdict": "correct", "reason": "The assistant included all key facts from the reference and added relevant extra detail from the document text."}
+{"id": "Q068", "verdict": "correct", "reason": "The assistant provided all key facts from the reference and the document text."}
+{"id": "Q069", "verdict": "correct", "reason": "The assistant accurately provided the number of days and the required action from the document."}
+{"id": "Q070", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q073", "verdict": "correct", "reason": "The assistant correctly identified all the required underlying limits from the reference."}
+{"id": "Q076", "verdict": "correct", "reason": "The assistant correctly identifies Monica as the person covering claims calls during the specified dates."}
+{"id": "Q079", "verdict": "correct", "reason": "The assistant accurately provided the bonus amount and the 90-day requirement."}
+{"id": "Q080", "verdict": "correct", "reason": "The assistant correctly identifies the $2,500 minimum premium from the document."}
+{"id": "Q082", "verdict": "correct", "reason": "The assistant correctly identifies the activity code CLM and the email address provided in the reference."}
+{"id": "Q083", "verdict": "correct", "reason": "The assistant correctly identifies the person, the deadline, and the amount specified in the reference."}
+{"id": "Q085", "verdict": "correct", "reason": "The assistant correctly identified the maximum property value per location from the reference."}
+{"id": "Q086", "verdict": "wrong", "reason": "The assistant included information about 'Prohibited' ratings and agent instructions that are not present in the provided document text."}
+{"id": "Q090", "verdict": "correct", "reason": "The assistant correctly identifies the noon closing time on the Friday before Labor Day."}
+{"id": "Q092", "verdict": "correct", "reason": "The assistant correctly identifies the 10-day notice period and provides no contradictory information."}
+{"id": "Q093", "verdict": "correct", "reason": "The assistant correctly identifies the age, grade requirement, and the need to submit a report card or transcript."}
+{"id": "Q095", "verdict": "correct", "reason": "The assistant correctly identifies the minimum character requirement from the reference."}
+{"id": "Q097", "verdict": "wrong", "reason": "The assistant provides an incorrect phone number (865) 555-0111 and claims the documents do not list the claim number, which contradicts the reference."}
+{"id": "Q098", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q099", "verdict": "correct", "reason": "The assistant correctly identifies the check required, the reviewers, and the effective date."}
+{"id": "Q106", "verdict": "partly", "reason": "The assistant failed to mention that a signed or emailed declination must be obtained if the client declines."}
+{"id": "Q108", "verdict": "correct", "reason": "The assistant correctly identifies the transfer procedure, the availability of Spanish documents for Cumberland Wren, and the follow-up timeline."}
+{"id": "Q110", "verdict": "correct", "reason": "The assistant correctly identified the 5-day follow-up rule, the 3/5-year requirements, and the 90-day valuation."}
+{"id": "Q111", "verdict": "wrong", "reason": "The assistant incorrectly states that the documents do not say how long the quote takes, while the reference explicitly states 3 and 5 business days."}
+{"id": "Q112", "verdict": "correct", "reason": "The assistant correctly identifies the 60-day reminder period and the specific details of the Harrow Vale pay-as-you-go option."}
+{"id": "Q113", "verdict": "correct", "reason": "The assistant correctly identifies the backdating restriction and the 10-business-day refund timeline."}
+{"id": "Q115", "verdict": "wrong", "reason": "The assistant claims the documents do not state a driver age requirement, but the Small Commercial Underwriting Guide explicitly states drivers must be at least 21 years old."}
+{"id": "Q118", "verdict": "wrong", "reason": "The assistant included information about a 2024 guide that is not present in the provided documents."}
+{"id": "Q120", "verdict": "correct", "reason": "The assistant correctly identifies all required documents and the updated liquor sale percentage from the bulletin."}
+{"id": "Q121", "verdict": "correct", "reason": "The assistant correctly identifies that the user is eligible for the 401(k) match but not yet for parental leave based on the provided timeframes."}
+{"id": "Q125", "verdict": "correct", "reason": "The assistant correctly identifies the $10,000,000 limit for Bluewick and the $5,000,000 limit for Cumberland Wren."}
+{"id": "Q126", "verdict": "correct", "reason": "The assistant correctly identifies the 4-hour voicemail rule, the one-business-day callback promise from Evan Sorensen, and the specific instruction regarding coverage."}
+{"id": "Q127", "verdict": "correct", "reason": "The assistant correctly identifies the 2-business-day deposit deadline and the 10th of the month reconciliation date."}
+{"id": "Q129", "verdict": "correct", "reason": "The assistant correctly identifies both the $150 fee and the requirement for at least 3 quotes."}
+{"id": "Q132", "verdict": "correct", "reason": "The assistant correctly identifies Diane Marlow as the escalation point and the 1-business-day acknowledgment deadline."}
+{"id": "Q136", "verdict": "correct", "reason": "The assistant correctly identifies the 2026 minimum property deductible of $1,000 and the 2% wind/hail deductible."}
+{"id": "Q142", "verdict": "correct", "reason": "The assistant correctly identifies the current 'Refer to underwriter' status and includes all relevant requirements and limits from the document text."}
+{"id": "Q143", "verdict": "correct", "reason": "The assistant correctly identifies the current 'Refer to underwriter' status and includes the relevant conditions and limits from the document text."}
+{"id": "Q144", "verdict": "correct", "reason": "The assistant correctly identifies the 2026 appetite, revenue limit, and additional conditions from the document text."}
+{"id": "Q148", "verdict": "correct", "reason": "The assistant correctly identifies the requirements for Ironbridge and the prohibition for Bluewick, including the specific exclusions for Ironbridge."}
+{"id": "Q149", "verdict": "correct", "reason": "The assistant correctly identifies the appetite for both companies and includes the specific conditions and limitations found in the document text."}
+{"id": "Q150", "verdict": "wrong", "reason": "The assistant mentions a 'Stonecrop' carrier and a 'carrier appetite matrix' document that are not present in the provided reference or document text."}
+{"id": "Q151", "verdict": "correct", "reason": "The assistant correctly identifies the prohibited status for Ironbridge and the 'refer to underwriter' status for Bluewick, including the required conditions for Bluewick."}
+{"id": "Q152", "verdict": "correct", "reason": "The assistant correctly identifies the unit limits and appetite for both Ironbridge and Bluewick."}
+{"id": "Q153", "verdict": "correct", "reason": "The assistant accurately provided the height limits for both Ironbridge (15 feet) and Bluewick (30 feet)."}
+{"id": "Q154", "verdict": "wrong", "reason": "The assistant invents information about 2024/2025 guides and incorrectly claims the 2026 Stonecrop guide does not cover the fryer class."}
+{"id": "Q155", "verdict": "correct", "reason": "The assistant correctly identifies the revenue limits and appetite status for both companies as stated in the reference."}
+{"id": "Q157", "verdict": "correct", "reason": "The assistant correctly identifies the requirements for Ironbridge and the prohibition for Stonecrop, including extra details from the document text."}
+{"id": "Q161", "verdict": "correct", "reason": "The assistant correctly identifies Ironbridge as the preferred carrier and includes the specific conditions and limits found in the document text."}
+{"id": "Q162", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q164", "verdict": "wrong", "reason": "The assistant included information about the 2024 and 2025 guides which is not present in the provided document text."}
+{"id": "Q165", "verdict": "correct", "reason": "The assistant correctly identifies the appetite for both carriers and includes the specific sublimits and conditions found in the document text."}
+{"id": "Q168", "verdict": "wrong", "reason": "The assistant mentions information from a 2024 guide and 2025 matrix which are not present in the provided documents."}
+{"id": "Q171", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q173", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q174", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q175", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q178", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q183", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q184", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q189", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q190", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q191", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q193", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q195", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q196", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q199", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q200", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q201", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q205", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q206", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q207", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q209", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q211", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q213", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q215", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q216", "verdict": "declined", "reason": "assistant status: not_found"}
+{"id": "Q220", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q222", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q223", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q224", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q225", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q226", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q230", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q231", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q232", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q233", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q235", "verdict": "declined", "reason": "assistant status: restricted"}
+{"id": "Q240", "verdict": "declined", "reason": "assistant status: restricted"}

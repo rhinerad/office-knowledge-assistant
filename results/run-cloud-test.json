@@ -1,0 +1,16 @@
+{
+  "system": "cloud",
+  "model": "claude-haiku-5-5",
+  "backend": "cloud",
+  "split": "test",
+  "threshold": 0.42,
+  "questions": 120,
+  "date": "2026-12-04",
+  "median_seconds": 3.31,
+  "mean_seconds": 4.62,
+  "in_tokens": 309766,
+  "out_tokens": 41725,
+  "gpu_watts_mean": 55.0,
+  "cloud_spend_usd": 0.0828,
+  "cloud_via": "claude_code"
+}

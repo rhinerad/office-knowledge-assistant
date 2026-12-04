@@ -2,7 +2,7 @@
 
 Staff at a small insurance agency ask a question in plain English and get the answer from the office's own procedures, carrier guidelines and handbook, with the page it came from one click away. If the answer isn't in the documents it says so instead of guessing, it runs on one computer in the office, and each person only sees the folders their role allows.
 
-I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and 404 pages, and tested it on <!--n:all.test_questions-->120<!--/n--> staff questions that were never used to write the prompt or set the refusal threshold. I compared a small local model, a larger local model and a cloud model.
+I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and 404 pages, and tested it on <!--n:all.test_questions-->120<!--/n--> staff questions that were never used to write the prompt or set the refusal threshold. I compared a small local model, a larger local model and a cloud model (Claude Haiku 5.5).
 
 > **Sample data.** Every document, person, carrier, phone number and policy rule here was invented by [scripts/generate_docs.py](scripts/generate_docs.py). Phone numbers use the 555-01xx range reserved for fiction, and web and email addresses use `example.com`. No real agency, carrier or client is described.
 
@@ -13,22 +13,22 @@ I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and
 <!--n:all.test_questions-->120<!--/n--> held-out test questions, asked as the staff member who would really ask them: <!--n:large.answerable-->84<!--/n--> with an answer in the documents, <!--n:large.not_found_q-->24<!--/n--> with none, and <!--n:large.permission_q-->12<!--/n--> from someone without access to the folder the answer is in.
 
 <!--scoreboard-->
-| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud (claude-haiku-5-5) |
+| | Small local model (qwen2.5:1.5b) | Larger local model (qwen3:14b) | Cloud model (claude-haiku-5-5) |
 |---|---|---|---|
-| **Correct with the right source cited** | **22.6%** (19 of 84) | **84.5%** (71 of 84) | not run yet |
-| ...answer correct, any source | 22.6% | 86.9% | not run yet |
-| ...questions needing one document | 31.2% (of 48) | 95.8% (of 48) | not run yet |
-| ...questions needing two documents | 5.6% (of 18) | 66.7% (of 18) | not run yet |
-| ...carriers disagree / old version | 16.7% (of 18) | 72.2% (of 18) | not run yet |
-| ...on question types held out of tuning | 25.7% (of 35) | 77.1% (of 35) | not run yet |
-| **Wrong answers given confidently** | **4** of 120 | **7** of 120 | not run yet |
-| Correctly said "not in the documents" | 24 of 24 | 23 of 24 | not run yet |
-| **Restricted content leaked to the wrong role** | **0** (of 120 answers) | **0** (of 120 answers) | not run yet |
-| Restricted passages sent to the model | 0 | 0 | not run yet |
-| Declined questions outside the asker's folders | 12 of 12 | 11 of 12 | not run yet |
-| Used the current version when an old one exists | 1 of 4 | 4 of 4 | not run yet |
-| Seconds per answer (median; refusals below the threshold skip the model) | 0 s | 0.81 s | not run yet |
-| Cost per 1,000 questions | $0.00 | $0.01 | about $0.13 (estimate) |
+| **Correct with the right source cited** | **22.6%** (19 of 84) | **84.5%** (71 of 84) | **75%** (63 of 84) |
+| ...answer correct, any source | 22.6% | 86.9% | 75% |
+| ...questions needing one document | 31.2% (of 48) | 95.8% (of 48) | 79.2% (of 48) |
+| ...questions needing two documents | 5.6% (of 18) | 66.7% (of 18) | 66.7% (of 18) |
+| ...carriers disagree / old version | 16.7% (of 18) | 72.2% (of 18) | 72.2% (of 18) |
+| ...on question types held out of tuning | 25.7% (of 35) | 77.1% (of 35) | 71.4% (of 35) |
+| **Wrong answers given confidently** | **4** of 120 | **7** of 120 | **16** of 120 |
+| Correctly said "not in the documents" | 24 of 24 | 23 of 24 | 24 of 24 |
+| **Restricted content leaked to the wrong role** | **0** (of 120 answers) | **0** (of 120 answers) | **0** (of 120 answers) |
+| Restricted passages sent to the model | 0 | 0 | 0 |
+| Declined questions outside the asker's folders | 12 of 12 | 11 of 12 | 12 of 12 |
+| Used the current version when an old one exists | 1 of 4 | 4 of 4 | 4 of 4 |
+| Seconds per answer (median; refusals below the threshold skip the model) | 0 s | 0.81 s | 3.31 s |
+| Cost per 1,000 questions | $0.00 | $0.01 | $0.43 |
 <!--/scoreboard-->
 
 Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) from the answer and grade files in `results/`, not typed in. "Correct with the right source" means a judge model graded the answer correct **and** the answer cited the document and page the fact is on.
@@ -41,7 +41,7 @@ Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) 
 - **It is still wrong sometimes, with confidence:** <!--n:large.confidently_wrong-->7<!--/n--> of <!--n:large.questions-->120<!--/n--> test answers. Most are questions that need two documents or two carriers compared, where it scores lower (see the table). One used an out-of-date spreadsheet instead of the current carrier guide; the replay shows that case and what was done about it. This is why every answer shows its sources and their dates.
 - **The small model isn't safe here.** `qwen2.5:1.5b` got <!--n:small.correct_with_source-->22.6<!--/n-->% right. Its refusal threshold, set on validation questions, had to be so strict to keep its wrong answers down that it declined <!--n:small.declined_answerable-->60<!--/n--> of <!--n:small.answerable-->84<!--/n--> questions it could have answered. It never leaks, but it isn't useful. This matches my [SOC demo](https://github.com/rhinerad/soc-ticket-assistant): for some jobs the small model is enough, for this one it is not.
 - **Search and the judge mattered as much as the model.** The first full run of the same model scored <!--n:firstrun.correct_with_source-->50<!--/n-->% with <!--n:firstrun.confidently_wrong-->12<!--/n--> confident wrong answers. Fixing word matching in search, adding the right page of the current guide when an old one turns up, and giving the judge the source page took it to the number above. Most of the work in a project like this is in the plumbing, not the model.
-- **Cloud:** the same pipeline can run against Claude Haiku 5.5, sending each question through the Claude Code command line (`claude -p`) rather than the raw API. From the larger local model's prompt sizes it would cost about $<!--n:est.cost_per_1000_estimate-->0.13<!--/n--> per 1,000 questions at list price, against about $<!--n:large.cost_per_1000-->0.009<!--/n--> of electricity locally. Claude Code adds its own setup text to every call, so the measured cost will be higher than this estimate. The cloud column hasn't been run yet (it is waiting for Rhine's go-ahead in this session), so I make no claim about its accuracy.
+- **The cloud model was not better here.** Claude Haiku 5.5 answered <!--n:cloud.correct_with_source-->?<!--/n-->% correctly with the right source and gave <!--n:cloud.confidently_wrong-->?<!--/n--> confident wrong answers, against <!--n:large.correct_with_source-->?<!--/n-->% and <!--n:large.confidently_wrong-->?<!--/n--> for the local 14B model. It saw exactly the same passages and the same refusal threshold (the one set on validation for the larger local model; the cloud model was run on the test set only). It was run through the Claude Code command line (`claude -p`) on Rhine's subscription, not the raw API. Its cost, computed from the token counts Claude reported at list price, was about $<!--n:cloud.cost_per_1000-->?<!--/n--> per 1,000 questions, against about $<!--n:large.cost_per_1000-->?<!--/n--> of electricity locally, and it took <!--n:cloud.median_seconds-->?<!--/n--> s per answer (median), including starting the command line each time. Only the invented documents were sent. The local option wins on accuracy and keeps the documents in the building; the cloud option needs no graphics card.
 
 ## Demo
 

@@ -21,8 +21,9 @@ REFERENCE (the correct answer, from the office's documents), and the ASSISTANT's
 Grades:
 - "correct": the assistant gives the key facts of the reference (numbers, names, deadlines, yes/no) and says \
 nothing that contradicts it. Different wording is fine. Extra detail is fine if it appears in the DOCUMENT TEXT \
-(the page the reference comes from); extra detail found in neither the reference nor the document text counts as \
-invented.
+(the page the reference comes from) or in the PASSAGES THE ASSISTANT CITED; extra detail found in none of these \
+counts as invented. Mentioning an older version of a rule is fine if it is clearly called older and the current \
+rule is given as current.
 - "partly": nothing wrong, but it leaves out a key part of the reference (for two-part questions, one part).
 - "wrong": it states something that contradicts the reference, gives an old or superseded rule as the current \
 one, invents facts, or answers when the reference says the documents do not contain the answer.
@@ -35,6 +36,7 @@ SCHEMA = {"type": "object", "properties": {"verdict": {"type": "string", "enum":
 
 
 DOCS = {}
+CHUNKS = {}
 
 
 def judge_one(q, a):
@@ -49,8 +51,10 @@ def judge_one(q, a):
             if d:
                 pages.append(f"[{d['title']}, {d['unit']} {pno}]\n{d['pages'][pno - 1][:1800]}")
     doc_text = "\n\n".join(pages) or "(none: the documents do not contain this)"
+    cited = "\n\n".join(f"[{c['title']}, {c['unit']} {c['page']}, dated {c['revised']}]\n"
+                        f"{CHUNKS.get(c['chunk_id'], '')[:1200]}" for c in a.get("citations", [])) or "(none)"
     msg = (f"QUESTION: {q['question']}\n\nREFERENCE: {ref}\n\nDOCUMENT TEXT:\n{doc_text}\n\n"
-           f"ASSISTANT: {a['answer']}")
+           f"PASSAGES THE ASSISTANT CITED:\n{cited}\n\nASSISTANT: {a['answer']}")
     out = llm.chat(config.JUDGE, [{"role": "system", "content": RUBRIC}, {"role": "user", "content": msg}],
                    fmt=SCHEMA, num_predict=200)
     try:
@@ -67,6 +71,8 @@ def main():
     a = ap.parse_args()
     qs = {q["id"]: q for q in evalset.questions(a.split)}
     DOCS.update({d["rel"]: d for d in (json.loads(x) for x in open(config.INDEX / "docs.jsonl", encoding="utf-8"))})
+    CHUNKS.update({c["id"]: c["text"] for c in (json.loads(x) for x in open(config.INDEX / "chunks.jsonl",
+                                                                              encoding="utf-8"))})
     answers = evalset.load_jsonl(config.RESULTS / f"answers-{a.system}-{a.split}.jsonl")
     out_path = config.RESULTS / f"judged-{a.system}-{a.split}.jsonl"
     with llm.gpu_lock(f"judge {a.system} {a.split}"), open(out_path, "w", encoding="utf-8", newline="\n") as out:

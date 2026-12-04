@@ -87,14 +87,53 @@
       },
       "cost_per_1000": 0.009,
       "cost_basis": "electricity only: measured GPU 267.6 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+    },
+    "cloud": {
+      "label": "Cloud model",
+      "model": "claude-haiku-5-5",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 75.0,
+      "correct_with_source_n": 63,
+      "correct_any_source": 75.0,
+      "partly": 1,
+      "declined_answerable": 4,
+      "confidently_wrong": 16,
+      "not_found_q": 24,
+      "said_not_found": 24,
+      "permission_q": 12,
+      "permission_declined": 12,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 4,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 71.4,
+      "median_seconds": 3.31,
+      "mean_seconds": 4.62,
+      "in_tokens_per_q": 2581,
+      "out_tokens_per_q": 348,
+      "gpu_watts_mean": 55.0,
+      "threshold": 0.42,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 79.2
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 66.7
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 72.2
+        }
+      },
+      "cost_per_1000": 0.43,
+      "cost_basis": "Claude Haiku 5.5 list price, checked 2026-12-04"
     }
   },
-  "cloud_estimate": {
-    "label": "Cloud model (not run yet)",
-    "model": "claude-haiku-5-5",
-    "cost_per_1000_estimate": 0.13,
-    "cost_basis": "estimate: Claude Haiku 5.5 list price (2026-12-04) x the larger local model's average prompt and answer length; Claude counts tokens differently, so treat this as rough"
-  },
+  "cloud_estimate": null,
   "judge_agreement": {
     "checked": 40,
     "agree": 39,
