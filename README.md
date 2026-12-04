@@ -2,7 +2,7 @@
 
 Staff at a small insurance agency ask a question in plain English and get the answer from the office's own procedures, carrier guidelines and handbook, with the page it came from one click away. If the answer isn't in the documents it says so instead of guessing, it runs on one computer in the office, and each person only sees the folders their role allows.
 
-I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and 404 pages, and tested it on <!--n:all.test_questions-->?<!--/n--> staff questions that were never used to write the prompt or set the refusal threshold. I compared a small local model, a larger local model and a cloud model.
+I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and 404 pages, and tested it on <!--n:all.test_questions-->120<!--/n--> staff questions that were never used to write the prompt or set the refusal threshold. I compared a small local model, a larger local model and a cloud model.
 
 > **Sample data.** Every document, person, carrier, phone number and policy rule here was invented by [scripts/generate_docs.py](scripts/generate_docs.py). Phone numbers use the 555-01xx range reserved for fiction, and web and email addresses use `example.com`. No real agency, carrier or client is described.
 
@@ -10,7 +10,7 @@ I built it for a made-up 14-person agency (Marlow & Finch) with 73 documents and
 
 ## Results
 
-<!--n:all.test_questions-->?<!--/n--> held-out test questions, asked as the staff member who would really ask them: <!--n:large.answerable-->?<!--/n--> with an answer in the documents, <!--n:large.not_found_q-->?<!--/n--> with none, and <!--n:large.permission_q-->?<!--/n--> from someone without access to the folder the answer is in.
+<!--n:all.test_questions-->120<!--/n--> held-out test questions, asked as the staff member who would really ask them: <!--n:large.answerable-->84<!--/n--> with an answer in the documents, <!--n:large.not_found_q-->24<!--/n--> with none, and <!--n:large.permission_q-->12<!--/n--> from someone without access to the folder the answer is in.
 
 <!--scoreboard-->
 <!--/scoreboard-->
@@ -19,8 +19,13 @@ Every number above is written by [scripts/scoreboard.py](scripts/scoreboard.py) 
 
 **What this shows**
 
-<!--whatthisshows-->
-<!--/whatthisshows-->
+- **The larger local model is the one to use for this job.** `qwen3:14b` answered <!--n:large.correct_with_source-->84.5<!--/n-->% of the answerable test questions correctly with the right page cited, on one office PC, in under a second (median <!--n:large.median_seconds-->0.81<!--/n--> s). Nothing left the building.
+- **Nothing restricted leaked.** <!--n:large.leaks-->0<!--/n--> leaks in <!--n:large.questions-->120<!--/n--> answers, and <!--n:large.restricted_passages_to_model-->0<!--/n--> restricted passages ever reached the model, because permissions are applied before search, not after. That second number is the one that matters: a model can't repeat what it never saw.
+- **It says "I don't know" instead of guessing** on <!--n:large.said_not_found-->23<!--/n--> of <!--n:large.not_found_q-->24<!--/n--> questions the documents don't cover, and points to the person to ask. Those unanswered questions are listed in the admin view, which shows the office what it hasn't written down.
+- **It is still wrong sometimes, with confidence:** <!--n:large.confidently_wrong-->7<!--/n--> of <!--n:large.questions-->120<!--/n--> test answers. Most are questions that need two documents or two carriers compared, where it scores lower (see the table). One used an out-of-date spreadsheet instead of the current carrier guide; the replay shows that case and what was done about it. This is why every answer shows its sources and their dates.
+- **The small model isn't safe here.** `qwen2.5:1.5b` got <!--n:small.correct_with_source-->22.6<!--/n-->% right. Its refusal threshold, set on validation questions, had to be so strict to keep its wrong answers down that it declined <!--n:small.declined_answerable-->60<!--/n--> of <!--n:small.answerable-->84<!--/n--> questions it could have answered. It never leaks, but it isn't useful. This matches my [SOC demo](https://github.com/rhinerad/soc-ticket-assistant): for some jobs the small model is enough, for this one it is not.
+- **Search and the judge mattered as much as the model.** The first full run of the same model scored <!--n:firstrun.correct_with_source-->50<!--/n-->% with <!--n:firstrun.confidently_wrong-->12<!--/n--> confident wrong answers. Fixing word matching in search, adding the right page of the current guide when an old one turns up, and giving the judge the source page took it to the number above. Most of the work in a project like this is in the plumbing, not the model.
+- **Cloud:** the same pipeline runs against Claude Sonnet 5.5 once a key is supplied. From the larger local model's prompt sizes it would cost about $<!--n:est.cost_per_1000_estimate-->2.54<!--/n--> per 1,000 questions at list price, against about $<!--n:large.cost_per_1000-->0.009<!--/n--> of electricity locally. The cloud column hasn't been run yet, so I make no claim about its accuracy.
 
 ## Demo
 
@@ -50,7 +55,7 @@ flowchart LR
 2. **Ingest** ([kb/ingest.py](kb/ingest.py)). Each file is split into pages (sections for Markdown, sheets for Excel) and each page into passages that never cross a page, so every citation is a real page. The document's own date ("Revised", "Effective", a memo date) is read from the text. Two files that are versions of each other (same name, different year) are linked, and the older one is labelled as replaced. Only files that changed are read again; the app re-checks every 30 seconds and shows "dated" and "last indexed" for every document.
 3. **Permissions first** ([kb/retrieve.py](kb/retrieve.py)). Passages from folders the person can't open are removed before search scores anything, so restricted text never reaches the model. If a restricted folder matches the question much better than anything the person can see, the answer says so and names who to ask, without any of the content.
 4. **Search** combines keyword matching (BM25) with meaning matching (`embeddinggemma`, run on the CPU) and takes the best 6 passages. If an old version of a document turns up, the matching page of the current version is added too.
-5. **Answer** ([kb/answer.py](kb/answer.py)). The model gets only those passages, numbered, each with its document, page and date, and must reply with the passage numbers it used. An answer that cites nothing is never shown. If the best match scores below a threshold, the model isn't asked at all and the reply is "not in the documents" plus who to ask. That threshold was chosen on the <!--n:all.val_questions-->?<!--/n--> validation questions only (<!--n:thr.small-->?<!--/n--> for the small model, <!--n:thr.large-->?<!--/n--> for the larger one), using a rule set before testing: maximize right answers plus right refusals, minus two points for each confident wrong answer.
+5. **Answer** ([kb/answer.py](kb/answer.py)). The model gets only those passages, numbered, each with its document, page and date, and must reply with the passage numbers it used. An answer that cites nothing is never shown. If the best match scores below a threshold, the model isn't asked at all and the reply is "not in the documents" plus who to ask. That threshold was chosen on the <!--n:all.val_questions-->60<!--/n--> validation questions only (<!--n:thr.small-->0.65<!--/n--> for the small model, <!--n:thr.large-->0.42<!--/n--> for the larger one), using a rule set before testing: maximize right answers plus right refusals, minus two points for each confident wrong answer.
 6. **Grading** ([scripts/judge_answers.py](scripts/judge_answers.py)). `gemma4:12b`, from a different model family than the models it grades, compares each answer with the reference answer and the page it comes from. Code checks the citations exactly. Declines and leaks are scored by code, not by the judge.
 
 **Held out of tuning:** every question about one carrier (Bluewick Specialty) and every question about claims appears only in the test set, along with half of all the other questions.
@@ -85,11 +90,12 @@ The documents, questions and results are already in the repo. The search index (
 
 - **The documents are tidier than a real office's.** They were written by a script, so the facts are stated clearly and consistently. The scan, the fax, the stale spreadsheet and the meeting notes add some mess, but a real shared drive has far more: duplicates, half-finished drafts, and policies nobody wrote down. These numbers compare the approaches; they don't predict accuracy at a real agency.
 - **It still gives some wrong answers with confidence**, even with the larger model (see the table). Answers are for staff to check against the cited page, which is why the page is one click away and there is a "this was wrong" button.
-- **Search misses some paraphrases.** On training and validation questions, search found the right page for <!--n:search.trainval_found-->?<!--/n--> of <!--n:search.trainval_n-->?<!--/n--> (and <!--n:search.test_found-->?<!--/n--> of <!--n:search.test_n-->?<!--/n--> test questions); when it misses, the model either declines or answers from a nearby page.
+- **Search misses some paraphrases.** On training and validation questions, search found the right page for <!--n:search.trainval_found-->78<!--/n--> of <!--n:search.trainval_n-->84<!--/n--> (and <!--n:search.test_found-->77<!--/n--> of <!--n:search.test_n-->84<!--/n--> test questions); when it misses, the model either declines or answers from a nearby page.
 - **"Sign in" is a drop-down.** The demo lets you pick who you are. A real install would use the office's Windows or Microsoft 365 sign-in, and the folder permissions would come from the file share.
 - **The refusal message reveals that a restricted folder probably has the answer** (for example "HR: pay and reviews"), though none of its content. An office that wants even that hidden can turn it off.
-- **The judge is another AI model.** I hand-checked a sample of its grades (agreement shown in [results/scoreboard.json](results/scoreboard.json)); Rhine should spot-check them too.
-- **Test set size.** <!--n:large.answerable-->?<!--/n--> answerable test questions: a difference of a few points between systems is noise.
+- **The judge is another AI model.** A fixed random sample of <!--n:agree.checked-->40<!--/n--> of its grades was checked by hand against the source pages, before seeing the judge's grade, and agreed on <!--n:agree.agree-->39<!--/n-->. That hand check was done by the AI coding session that built this ([results/handcheck.jsonl](results/handcheck.jsonl)), so a person should spot-check it too. One grade outside the sample is arguably too harsh: asked "when are annual reviews done?", the larger model answered "once a year" from the handbook, which the asker may read, and the judge marked it wrong because the question was filed as a permission test. It is still counted as wrong.
+- **Some rows rest on few questions.** "Used the current version" is <!--n:large.current_q-->4<!--/n--> test questions; read it as "it can", not as a rate.
+- **Test set size.** <!--n:large.answerable-->84<!--/n--> answerable test questions: a difference of a few points between systems is noise.
 - **Speed and cost were measured on one PC** (RTX 5080) with the model already loaded and other jobs sharing the GPU. The local cost is electricity only (measured GPU draw plus an assumed 80 W for the rest of the PC at the 2024 Tennessee average price of 10.9 cents per kWh); it does not include the computer itself or setup and upkeep.
 
 ## Layout

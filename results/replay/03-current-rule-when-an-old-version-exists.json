@@ -1,0 +1,33 @@
+{
+  "n": 3,
+  "shows": "current rule when an old version exists",
+  "question_id": "Q136",
+  "asked_by": "Lena Hutchins",
+  "role": "Certificates and commercial service",
+  "question": "What's the minimum property deductible and wind/hail deductible on a Stonecrop BOP?",
+  "status": "answered",
+  "answer": "The minimum property deductible is $1,000, and the wind/hail deductible is 2% of the building value.",
+  "sources": [
+    {
+      "title": "Stonecrop Mutual - BOP Underwriting Guide 2026",
+      "file": "Stonecrop Mutual - BOP Underwriting Guide 2026.pdf",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "page",
+      "page": 1,
+      "dated": "2026-04-01",
+      "older_version": false,
+      "page_text": "Stonecrop Mutual Insurance - Businessowners (BOP)\nUnderwriting Guide 2026\nDocument: SMI-BOP-UG-2026   |   Revised: 2026-04-01\nEffective for new and renewal business on or after 2026-04-01.\nProgram overview\nThe Stonecrop businessowners policy (BOP) packages property and general liability for small\nbusinesses with simple operations. Commercial property is also available on its own for the\nsame classes.\nMaximum total insured value (building plus contents) per location: $7,500,000.\nMinimum time in business under current ownership: 2 years.\nRoofs older than 20 years are not eligible for replacement cost on the roof; they are\nwritten with an actual cash value roof endorsement.\nMinimum property deductible: $1,000. Wind and hail deductible: 2% of building value.",
+      "highlight": [
+        0,
+        764
+      ]
+    }
+  ],
+  "seconds": 1.005,
+  "model": "qwen3:14b",
+  "judge": "correct",
+  "judge_reason": "The assistant correctly identified both the $1,000 property deductible and the 2% wind/hail deductible from the 2026 guide.",
+  "reference_answer": "$1,000; wind/hail 2% (2026 guide; the 2024 guide said $500; wind/hail 1%).",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}

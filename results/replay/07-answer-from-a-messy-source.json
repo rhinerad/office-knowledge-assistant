@@ -1,0 +1,33 @@
+{
+  "n": 7,
+  "shows": "answer from a messy source",
+  "question_id": "Q056",
+  "asked_by": "Patrice Nolan",
+  "role": "Personal lines account manager",
+  "question": "How far ahead do we start commercial renewals now?",
+  "status": "answered",
+  "answer": "Commercial renewals now start 60 days before the expiration date (was 45 days).",
+  "sources": [
+    {
+      "title": "2026-10-07 staff meeting notes",
+      "file": "2026-10-07 staff meeting notes.txt",
+      "folder": "Office procedures and training",
+      "unit": "page",
+      "page": 1,
+      "dated": "2026-10-07",
+      "older_version": false,
+      "page_text": "staff mtg 10/7/26   (notes - Kayla)\npresent: Diane, Roy, Teresa, Calvin, Monica, Jared, Lena, Sofia, Grant, Patrice, Evan, Owen, Marisol, Kayla\n\n1. renewals\n - Monica: Stonecrop + Ironbridge renewals coming in w/ bigger increases than last yr\n - DECIDED: commercial renewals now start 60 days before exp (was 45). Teresa to update SOP-03\n - Jared asked about personal lines - no change, stays 30 days\n\n2. holiday schedule\n - office closed Thurs+Fri for Thanksgiving (Nov 26-27)\n - Evan out Nov 23-25 too, claims calls go to Monica those days\n\n3. printer\n - big copier in copy room is leased, service # is on the sticker. dont call the lease co for paper jams, Marisol has the key for the side panel\n\n4. AI assistant pilot\n - Teresa: testing the office knowledge assistant in Nov. it only answers from our documents and shows where the answer came from.\n - Diane: HR + commission stuff stays locked to who can see it now\n\nnext mtg: 11/4",
+      "highlight": [
+        0,
+        935
+      ]
+    }
+  ],
+  "seconds": 0.719,
+  "model": "qwen3:14b",
+  "judge": "correct",
+  "judge_reason": "The assistant correctly identifies the new 60-day rule and mentions the previous 45-day rule.",
+  "reference_answer": "60 days before expiration, decided at the October 7, 2026 staff meeting (SOP-03 still says 45).",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}

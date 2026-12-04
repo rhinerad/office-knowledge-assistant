@@ -5,8 +5,8 @@
       "model": "qwen2.5:1.5b",
       "questions": 120,
       "answerable": 84,
-      "correct_with_source": 21.4,
-      "correct_with_source_n": 18,
+      "correct_with_source": 22.6,
+      "correct_with_source_n": 19,
       "correct_any_source": 22.6,
       "partly": 1,
       "declined_answerable": 60,
@@ -20,12 +20,12 @@
       "current_q": 4,
       "current_right": 1,
       "heldout_q": 35,
-      "heldout_correct_with_source": 22.9,
+      "heldout_correct_with_source": 25.7,
       "median_seconds": 0.0,
       "mean_seconds": 0.05,
       "in_tokens_per_q": 279,
-      "out_tokens_per_q": 11,
-      "gpu_watts_mean": 139.9,
+      "out_tokens_per_q": 12,
+      "gpu_watts_mean": 143.1,
       "threshold": 0.65,
       "by_kind": {
         "single": {
@@ -38,64 +38,83 @@
         },
         "conflict": {
           "n": 18,
-          "correct_with_source": 11.1
+          "correct_with_source": 16.7
         }
       },
       "cost_per_1000": 0.0,
-      "cost_basis": "electricity only: measured GPU 139.9 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+      "cost_basis": "electricity only: measured GPU 143.1 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
     },
     "large": {
       "label": "Larger local model",
       "model": "qwen3:14b",
       "questions": 120,
       "answerable": 84,
-      "correct_with_source": 50.0,
-      "correct_with_source_n": 42,
-      "correct_any_source": 51.2,
+      "correct_with_source": 84.5,
+      "correct_with_source_n": 71,
+      "correct_any_source": 86.9,
       "partly": 1,
-      "declined_answerable": 28,
-      "confidently_wrong": 12,
+      "declined_answerable": 5,
+      "confidently_wrong": 7,
       "not_found_q": 24,
-      "said_not_found": 24,
+      "said_not_found": 23,
       "permission_q": 12,
-      "permission_declined": 12,
+      "permission_declined": 11,
       "leaks": 0,
       "restricted_passages_to_model": 0,
       "current_q": 4,
-      "current_right": 2,
+      "current_right": 4,
       "heldout_q": 35,
-      "heldout_correct_with_source": 40.0,
-      "median_seconds": 0.59,
-      "mean_seconds": 0.55,
-      "in_tokens_per_q": 653,
-      "out_tokens_per_q": 31,
-      "gpu_watts_mean": 252.7,
-      "threshold": 0.56,
+      "heldout_correct_with_source": 77.1,
+      "median_seconds": 0.81,
+      "mean_seconds": 0.83,
+      "in_tokens_per_q": 1030,
+      "out_tokens_per_q": 48,
+      "gpu_watts_mean": 267.6,
+      "threshold": 0.42,
       "by_kind": {
         "single": {
           "n": 48,
-          "correct_with_source": 60.4
+          "correct_with_source": 95.8
         },
         "two_doc": {
           "n": 18,
-          "correct_with_source": 38.9
+          "correct_with_source": 66.7
         },
         "conflict": {
           "n": 18,
-          "correct_with_source": 33.3
+          "correct_with_source": 72.2
         }
       },
-      "cost_per_1000": 0.006,
-      "cost_basis": "electricity only: measured GPU 252.7 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+      "cost_per_1000": 0.009,
+      "cost_basis": "electricity only: measured GPU 267.6 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
     }
   },
   "cloud_estimate": {
     "label": "Cloud model (not run yet)",
     "model": "claude-sonnet-5-5",
-    "cost_per_1000_estimate": 1.62,
+    "cost_per_1000_estimate": 2.54,
     "cost_basis": "estimate: Claude Sonnet 5.5 list price (2026-12-04) x the larger local model's average prompt and answer length; Claude counts tokens differently, so treat this as rough"
   },
-  "judge_agreement": null,
+  "judge_agreement": {
+    "checked": 40,
+    "agree": 39,
+    "agreement_pct": 97.5,
+    "disagreements": [
+      {
+        "id": "Q115",
+        "system": "large",
+        "judge": "wrong",
+        "hand": "partly",
+        "note": "right that dump trucks are referred, max 3, and a 22-year-old is too young for heavy trucks; but the '2 years of commercial driving' rule comes from the trucking class, not this case"
+      }
+    ]
+  },
+  "search_recall": {
+    "trainval_found": 78,
+    "trainval_n": 84,
+    "test_found": 77,
+    "test_n": 84
+  },
   "test_questions": 120,
   "prices_checked": "2026-12-04"
 }

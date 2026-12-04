@@ -73,10 +73,11 @@ def main():
             # 4. Office manager opens the admin view.
             page.select_option("#user", "Teresa Okafor")
             page.wait_for_timeout(1200)
-            ask(page, "Does Cumberland Wren cover golf carts?", 3)
-            page.on("dialog", lambda d: d.accept("We should have a note on golf carts for the Garza renewal."))
+            ask(page, "Tallow Creek Builders does remodeling. Bluewick or Stonecrop?", 5)
+            page.on("dialog", lambda d: d.accept("Stonecrop's 2026 guide says refer to underwriter. The appetite "
+                                                 "matrix spreadsheet is out of date."))
             page.locator(".wrong").last.click()
-            page.wait_for_timeout(1500)
+            page.wait_for_timeout(2500)
             page.click("#adminlink")
             page.wait_for_timeout(7000)
             page.mouse.wheel(0, 400)

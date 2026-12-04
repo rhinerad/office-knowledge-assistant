@@ -1,7 +1,7 @@
 {
   "title": "Private office knowledge assistant",
   "description": "Staff ask in plain English and get the answer from the office's own documents, with the page it came from; it says so when the answer isn't there, and each person only sees what their role allows.",
-  "headline_number": "50%",
+  "headline_number": "84.5%",
   "headline_label": "of 84 held-out staff questions answered correctly with the right source cited (qwen3:14b, on one office PC)",
   "second_number": "0",
   "second_label": "restricted documents leaked to the wrong person",

@@ -96,7 +96,7 @@ def cloud_estimate(board):
 
 def search_recall():
     """How often search put the right page in the passages given to the model (no model involved)."""
-    if not (config.INDEX / "qvecs.json").exists():
+    if not (config.INDEX / "emb.npy").exists():
         return None
     from kb import retrieve
     idx = retrieve.Index()
@@ -142,7 +142,7 @@ def chart(board, est, path):
                True, "%"),
               ("Wrong answers given confidently", "confidently_wrong", "count, of {questions} test questions",
                False, ""),
-              ("Said \"not in the documents\" when it wasn't", "said_not_found_pct",
+              ("Correctly said \"not in the documents\"", "said_not_found_pct",
                "% of {not_found_q} questions with no answer in the documents", True, "%")]
     for s in systems:
         board[s]["said_not_found_pct"] = pct(board[s]["said_not_found"], board[s]["not_found_q"])
@@ -196,7 +196,9 @@ def fill_readme(board, est, agree, table, search=None):
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"(<!--scoreboard-->\n).*?(\n<!--/scoreboard-->)", lambda m: m.group(1) + table + m.group(2), text,
                   flags=re.S)
+    first = config.RESULTS / "first-run" / "scoreboard.json"
     extra = {"agree": agree or {}, "est": est or {}, "search": search or {},
+             "firstrun": json.loads(first.read_text(encoding="utf-8"))["systems"]["large"] if first.exists() else {},
              "all": {"test_questions": len(evalset.questions("test")), "questions": len(evalset.questions()),
                      "val_questions": len(evalset.questions("val")), "train_questions": len(evalset.questions("train"))}}
     thr = json.loads((config.RESULTS / "thresholds.json").read_text(encoding="utf-8")) \

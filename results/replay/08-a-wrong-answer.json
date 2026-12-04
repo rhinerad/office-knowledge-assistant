@@ -1,0 +1,52 @@
+{
+  "n": 8,
+  "shows": "a wrong answer, and what was done",
+  "question_id": "Q168",
+  "asked_by": "Lena Hutchins",
+  "role": "Certificates and commercial service",
+  "question": "Tallow Creek Builders does remodeling. Bluewick or Stonecrop?",
+  "status": "answered",
+  "answer": "Tallow Creek Builders, which does remodeling, is Acceptable with both Bluewick and Stonecrop. However, Bluewick has additional requirements such as annual revenue up to $10,000,000 and subcontracted cost not exceeding 70%. Stonecrop requires collecting certificates of insurance from every subcontractor and no new tract-home construction.",
+  "sources": [
+    {
+      "title": "Carrier contacts and appetite matrix",
+      "file": "Carrier contacts and appetite matrix.xlsx",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "sheet",
+      "page": 2,
+      "dated": "2025-03-04",
+      "older_version": false,
+      "page_text": "Sheet: Appetite matrix (2025)\nUpdated: 2025-03-04\nClass | Ironbridge | Bluewick | Stonecrop | Notes\nClass: Restaurants - no deep fryers or open-flame grills; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Restaurants - with deep fryers or grills; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Coffee shops and bakeries; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Retail stores (clothing, gifts, hardware, books); Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Apartment buildings (lessor's risk); Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Office buildings and office tenants; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred; Notes: Stonecrop max TIV $5M\nClass: Auto repair and body shops; Ironbridge: Refer to underwriter; Bluewick: Acceptable; Stonecrop: Refer to underwriter\nClass: Dental offices; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Medical offices (non-surgical); Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Veterinary clinics; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Landscaping and lawn care; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Electrical contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Plumbing contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: HVAC contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: General contractors - residential remodeling; Ironbridge: Refer to underwriter; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Roofing contractors; Ironbridge: Refer to underwriter; Bluewick: Prohibited; Stonecrop: Prohibited\nClass: Painting contractors (interior and exterior); Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Janitorial and cleaning services; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Beauty salons and barber shops; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Fitness studios and gyms; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Prohibited\nClass: Child day care centers; Ironbridge: Prohibited; Bluewick: Refer to underwriter; Stonecrop: Prohibited\nClass: Machine shops and light manufacturing; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Refer to underwriter\nClass: Trucking - local hauling; Ironbridge: Acceptable - commercial auto only; Bluewick: Prohibited; Stonecrop: Prohibited\nClass: Bars and taverns; Ironbridge: Prohibited; Bluewick: Acceptable; Stonecrop: Prohibited\nClass: Self-storage facilities; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable",
+      "highlight": [
+        1484,
+        1910
+      ]
+    },
+    {
+      "title": "Bluewick Specialty - Contractors and Excess Guidelines 2026",
+      "file": "Bluewick Specialty - Contractors and Excess Guidelines 2026.pdf",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "page",
+      "page": 19,
+      "dated": "2026-03-15",
+      "older_version": false,
+      "page_text": "Class: General contractors - residential remodeling  (BW-198)\nBluewick appetite for general contractors - residential remodeling: Acceptable. Annual\nrevenue up to $10,000,000. Subcontracted cost may not exceed 70%.\nEligibility\n- The insured has been in business under current ownership for at least 1 years, or the\nowner has 5 years of experience in the trade.\n- No more than 2 general liability losses in the past 3 years, and no single loss over\n$50,000.\nCondition for this class (Bluewick): Certificates of insurance must be collected from every\nsubcontractor. No new tract-home construction.\nMaximum general liability limits for general contractors - residential remodeling with\nBluewick: $1,000,000 each occurrence / $2,000,000 aggregate.\nRequired documents\nTo quote general contractors - residential remodeling, Bluewick needs: Completed commercial\napplication signed by the insured; Loss runs for the past 3 years, valued within the last 90\ndays; Contractor supplemental questionnaire; Sample subcontract agreement; List of the 3\nlargest jobs in the past year.\nReferral triggers\n- Any loss over $25,000 in the past 5 years.\n- Operations outside Tennessee, Kentucky, Virginia or North Carolina.\n- Requests for limits above the maximum shown for this class.\nUnderwriting note: Bluewick reviews general contractors - residential remodeling on the\nquality of housekeeping and the owner's experience. Photos and a short narrative from the\nproducer describing the operation speed up the quote.",
+      "highlight": [
+        0,
+        743
+      ]
+    }
+  ],
+  "seconds": 1.346,
+  "model": "qwen3:14b",
+  "judge": "wrong",
+  "judge_reason": "The assistant incorrectly states that Stonecrop is 'Acceptable', whereas the reference states it must be referred to the underwriter.",
+  "reference_answer": "Bluewick appetite for general contractors - residential remodeling: Acceptable. Annual revenue up to $10,000,000. Subcontracted cost may not exceed 70%. Stonecrop appetite for general contractors - residential remodeling: Refer to underwriter.",
+  "what_was_done": {
+    "what_went_wrong": "The answer said Stonecrop finds remodeling contractors Acceptable. It cited the 'Carrier contacts and appetite matrix' spreadsheet, last updated 2025-03-04, which still shows the 2024 Stonecrop rule. The current Stonecrop guide (2026) says Refer to underwriter.",
+    "how_staff_would_catch_it": "The answer shows its sources with their dates. The spreadsheet is dated March 2025, a year older than the Stonecrop guide, and one click opens the sheet.",
+    "what_was_done": "In the demo recording the office manager asks the same question, gets the same wrong answer, presses 'This was wrong' with a note, and it appears in the admin view under flagged answers. The fix in a real office is to update or archive the stale spreadsheet so it can't be cited again. That fix was deliberately not made here, so the scoreboard keeps counting this answer as wrong.",
+    "counted_in_scoreboard_as": "a wrong answer given confidently"
+  },
+  "recorded_from": "results/answers-large-test.jsonl"
+}

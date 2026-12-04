@@ -1,0 +1,33 @@
+{
+  "n": 1,
+  "shows": "plain answer with its source",
+  "question_id": "Q045",
+  "asked_by": "Teresa Okafor",
+  "role": "Office manager (HR and bookkeeping)",
+  "question": "How long do we keep a client's file after they leave?",
+  "status": "answered",
+  "answer": "We keep a client's file for 7 years after the last policy with us ends.",
+  "sources": [
+    {
+      "title": "SOP-24 Records Retention",
+      "file": "SOP-24 Records Retention.pdf",
+      "folder": "Office procedures and training",
+      "unit": "page",
+      "page": 2,
+      "dated": "2024-09-09",
+      "older_version": false,
+      "page_text": "Steps\n1. Keep client files for 7 years after the last policy with us ends.\n2. Paper that has been scanned is shredded in the locked shred bins, which are emptied every\ntwo weeks.\n3. Signed originals (applications, cancellation requests) are scanned and kept for the same\nperiod.",
+      "highlight": [
+        0,
+        278
+      ]
+    }
+  ],
+  "seconds": 0.649,
+  "model": "qwen3:14b",
+  "judge": "correct",
+  "judge_reason": "The assistant accurately provided the correct retention period from the reference.",
+  "reference_answer": "7 years after the last policy ends.",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}

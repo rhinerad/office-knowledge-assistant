@@ -1,0 +1,61 @@
+{
+  "n": 4,
+  "shows": "carriers disagree",
+  "question_id": "Q148",
+  "asked_by": "Monica Ruelas",
+  "role": "Commercial account manager",
+  "question": "Can we place a roofing contractor with Ironbridge or Bluewick?",
+  "status": "answered",
+  "answer": "For Ironbridge, roofing contractors are acceptable but require underwriting review, with conditions such as residential re-roofing only and no hot tar, torch-down, or spray-foam roofing. For Bluewick, roofing contractors are prohibited. Sources: [1], [2], [3].",
+  "sources": [
+    {
+      "title": "Carrier contacts and appetite matrix",
+      "file": "Carrier contacts and appetite matrix.xlsx",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "sheet",
+      "page": 2,
+      "dated": "2025-03-04",
+      "older_version": false,
+      "page_text": "Sheet: Appetite matrix (2025)\nUpdated: 2025-03-04\nClass | Ironbridge | Bluewick | Stonecrop | Notes\nClass: Restaurants - no deep fryers or open-flame grills; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Restaurants - with deep fryers or grills; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Coffee shops and bakeries; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Retail stores (clothing, gifts, hardware, books); Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Apartment buildings (lessor's risk); Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Office buildings and office tenants; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred; Notes: Stonecrop max TIV $5M\nClass: Auto repair and body shops; Ironbridge: Refer to underwriter; Bluewick: Acceptable; Stonecrop: Refer to underwriter\nClass: Dental offices; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Medical offices (non-surgical); Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Preferred\nClass: Veterinary clinics; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Landscaping and lawn care; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Electrical contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Plumbing contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: HVAC contractors; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: General contractors - residential remodeling; Ironbridge: Refer to underwriter; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Roofing contractors; Ironbridge: Refer to underwriter; Bluewick: Prohibited; Stonecrop: Prohibited\nClass: Painting contractors (interior and exterior); Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Acceptable\nClass: Janitorial and cleaning services; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Beauty salons and barber shops; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable\nClass: Fitness studios and gyms; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Prohibited\nClass: Child day care centers; Ironbridge: Prohibited; Bluewick: Refer to underwriter; Stonecrop: Prohibited\nClass: Machine shops and light manufacturing; Ironbridge: Acceptable; Bluewick: Acceptable; Stonecrop: Refer to underwriter\nClass: Trucking - local hauling; Ironbridge: Acceptable - commercial auto only; Bluewick: Prohibited; Stonecrop: Prohibited\nClass: Bars and taverns; Ironbridge: Prohibited; Bluewick: Acceptable; Stonecrop: Prohibited\nClass: Self-storage facilities; Ironbridge: Preferred; Bluewick: Not a target class; Stonecrop: Acceptable",
+      "highlight": [
+        1484,
+        1910
+      ]
+    },
+    {
+      "title": "Ironbridge Casualty - Small Commercial Underwriting Guide 2026",
+      "file": "Ironbridge Casualty - Small Commercial Underwriting Guide 2026.pdf",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "page",
+      "page": 22,
+      "dated": "2026-02-01",
+      "older_version": false,
+      "page_text": "Class: Roofing contractors  (IB-205)\nIronbridge appetite for roofing contractors: Refer to underwriter. Residential re-roofing up\nto 2 stories only, with a written fall protection program.\nCondition for this class (Ironbridge): Residential re-roofing only. No hot tar, torch-down\nor spray-foam roofing.\nMaximum general liability limits for roofing contractors with Ironbridge: $1,000,000 each\noccurrence / $2,000,000 aggregate.\nTo quote roofing contractors, Ironbridge needs: Completed commercial application signed by\nthe insured; Loss runs for the past 3 years, valued within the last 90 days; Roofing\nsupplemental questionnaire; Photos of 3 completed jobs; Fall protection program.\nUnderwriting note: Ironbridge reviews roofing contractors on the quality of housekeeping and\nthe owner's experience. Photos and a short narrative from the producer describing the\noperation speed up the quote.",
+      "highlight": [
+        0,
+        893
+      ]
+    },
+    {
+      "title": "Bluewick Specialty - Contractors and Excess Guidelines 2026",
+      "file": "Bluewick Specialty - Contractors and Excess Guidelines 2026.pdf",
+      "folder": "Carrier underwriting guidelines",
+      "unit": "page",
+      "page": 20,
+      "dated": "2026-03-15",
+      "older_version": false,
+      "page_text": "Class: Roofing contractors  (BW-205)\nBluewick appetite for roofing contractors: Prohibited. Bluewick does not write roofing\ncontractors of any kind.\nDo not submit this class. If the insured has other operations that fit our appetite, submit\nthose separately and explain the excluded operation in the remarks.\nAgents who are unsure whether an operation falls in this class should email the underwriting\nmailbox with a short description before spending time on an application.",
+      "highlight": [
+        0,
+        474
+      ]
+    }
+  ],
+  "seconds": 1.4,
+  "model": "qwen3:14b",
+  "judge": "correct",
+  "judge_reason": "The assistant correctly identifies the conditions for Ironbridge and the prohibition for Bluewick.",
+  "reference_answer": "Ironbridge appetite for roofing contractors: Refer to underwriter. Residential re-roofing up to 2 stories only, with a written fall protection program. Bluewick appetite for roofing contractors: Prohibited. Bluewick does not write roofing contractors of any kind.",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}
