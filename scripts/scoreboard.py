@@ -62,6 +62,9 @@ def summarize(system):
          "heldout_q": len(held),
          "heldout_correct_with_source": pct(sum(right(r) for r in held), len(held)),
          "median_seconds": run["median_seconds"], "mean_seconds": run["mean_seconds"],
+         "median_seconds_answered": round(statistics.median(
+             [r[1]["seconds"] for r in rows if r[1]["status"] == "answered"] or [0]), 2),
+         "answered_n": sum(r[1]["status"] == "answered" for r in rows),
          "in_tokens_per_q": round(run["in_tokens"] / len(rows)), "out_tokens_per_q": round(run["out_tokens"] / len(rows)),
          "gpu_watts_mean": run["gpu_watts_mean"], "threshold": run["threshold"]}
     by_kind = {}
@@ -266,7 +269,8 @@ def main():
     row("Restricted passages sent to the model", lambda b: fmt(b["restricted_passages_to_model"]))
     row("Declined questions outside the asker's folders", lambda b: f"{b['permission_declined']} of {b['permission_q']}")
     row("Used the current version when an old one exists", lambda b: f"{b['current_right']} of {b['current_q']}")
-    row("Seconds per answer (median; refusals below the threshold skip the model)", lambda b: fmt(b["median_seconds"], " s"))
+    row("Seconds per answer (median of answered questions; refusals below the threshold skip the model and are "
+        "faster)", lambda b: f"{fmt(b['median_seconds_answered'], ' s')} (of {b['answered_n']})")
     row("Cost per 1,000 questions", lambda b: f"${b['cost_per_1000']:.2f}" if b["cost_per_1000"] is not None else "n/a",
         cloud_cell=f"about ${est['cost_per_1000_estimate']:.2f} (estimate)" if est else "")
     (config.RESULTS / "scoreboard.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
