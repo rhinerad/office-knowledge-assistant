@@ -1,0 +1,101 @@
+{
+  "systems": {
+    "small": {
+      "label": "Small local model",
+      "model": "qwen2.5:1.5b",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 21.4,
+      "correct_with_source_n": 18,
+      "correct_any_source": 22.6,
+      "partly": 1,
+      "declined_answerable": 60,
+      "confidently_wrong": 4,
+      "not_found_q": 24,
+      "said_not_found": 24,
+      "permission_q": 12,
+      "permission_declined": 12,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 1,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 22.9,
+      "median_seconds": 0.0,
+      "mean_seconds": 0.05,
+      "in_tokens_per_q": 279,
+      "out_tokens_per_q": 11,
+      "gpu_watts_mean": 139.9,
+      "threshold": 0.65,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 31.2
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 5.6
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 11.1
+        }
+      },
+      "cost_per_1000": 0.0,
+      "cost_basis": "electricity only: measured GPU 139.9 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+    },
+    "large": {
+      "label": "Larger local model",
+      "model": "qwen3:14b",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 50.0,
+      "correct_with_source_n": 42,
+      "correct_any_source": 51.2,
+      "partly": 1,
+      "declined_answerable": 28,
+      "confidently_wrong": 12,
+      "not_found_q": 24,
+      "said_not_found": 24,
+      "permission_q": 12,
+      "permission_declined": 12,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 2,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 40.0,
+      "median_seconds": 0.59,
+      "mean_seconds": 0.55,
+      "in_tokens_per_q": 653,
+      "out_tokens_per_q": 31,
+      "gpu_watts_mean": 252.7,
+      "threshold": 0.56,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 60.4
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 38.9
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 33.3
+        }
+      },
+      "cost_per_1000": 0.006,
+      "cost_basis": "electricity only: measured GPU 252.7 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+    }
+  },
+  "cloud_estimate": {
+    "label": "Cloud model (not run yet)",
+    "model": "claude-sonnet-5-5",
+    "cost_per_1000_estimate": 1.62,
+    "cost_basis": "estimate: Claude Sonnet 5.5 list price (2026-12-04) x the larger local model's average prompt and answer length; Claude counts tokens differently, so treat this as rough"
+  },
+  "judge_agreement": null,
+  "test_questions": 120,
+  "prices_checked": "2026-12-04"
+}

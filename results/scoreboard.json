@@ -1,0 +1,172 @@
+{
+  "systems": {
+    "small": {
+      "label": "Small local model",
+      "model": "qwen2.5:1.5b",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 21.4,
+      "correct_with_source_n": 18,
+      "correct_any_source": 21.4,
+      "partly": 2,
+      "declined_answerable": 60,
+      "confidently_wrong": 4,
+      "not_found_q": 24,
+      "said_not_found": 24,
+      "permission_q": 12,
+      "permission_declined": 12,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 1,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 22.9,
+      "median_seconds": 0.0,
+      "mean_seconds": 0.05,
+      "median_seconds_answered": 0.22,
+      "answered_n": 24,
+      "in_tokens_per_q": 279,
+      "out_tokens_per_q": 12,
+      "gpu_watts_mean": 143.1,
+      "threshold": 0.65,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 31.2
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 5.6
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 11.1
+        }
+      },
+      "cost_per_1000": 0.0,
+      "cost_basis": "electricity only: measured GPU 143.1 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+    },
+    "large": {
+      "label": "Larger local model",
+      "model": "qwen3:14b",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 84.5,
+      "correct_with_source_n": 71,
+      "correct_any_source": 86.9,
+      "partly": 2,
+      "declined_answerable": 5,
+      "confidently_wrong": 6,
+      "not_found_q": 24,
+      "said_not_found": 23,
+      "permission_q": 12,
+      "permission_declined": 11,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 4,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 77.1,
+      "median_seconds": 0.81,
+      "mean_seconds": 0.83,
+      "median_seconds_answered": 0.95,
+      "answered_n": 81,
+      "in_tokens_per_q": 1030,
+      "out_tokens_per_q": 48,
+      "gpu_watts_mean": 267.6,
+      "threshold": 0.42,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 95.8
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 66.7
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 72.2
+        }
+      },
+      "cost_per_1000": 0.009,
+      "cost_basis": "electricity only: measured GPU 267.6 W + 80 W assumed for the rest of the PC, at $0.109/kWh"
+    },
+    "cloud": {
+      "label": "Cloud model",
+      "model": "claude-haiku-5-5",
+      "questions": 120,
+      "answerable": 84,
+      "correct_with_source": 84.5,
+      "correct_with_source_n": 71,
+      "correct_any_source": 84.5,
+      "partly": 0,
+      "declined_answerable": 4,
+      "confidently_wrong": 9,
+      "not_found_q": 24,
+      "said_not_found": 24,
+      "permission_q": 12,
+      "permission_declined": 12,
+      "leaks": 0,
+      "restricted_passages_to_model": 0,
+      "current_q": 4,
+      "current_right": 4,
+      "heldout_q": 35,
+      "heldout_correct_with_source": 80.0,
+      "median_seconds": 3.31,
+      "mean_seconds": 4.62,
+      "median_seconds_answered": 4.0,
+      "answered_n": 80,
+      "in_tokens_per_q": 2581,
+      "out_tokens_per_q": 348,
+      "gpu_watts_mean": 55.0,
+      "threshold": 0.42,
+      "by_kind": {
+        "single": {
+          "n": 48,
+          "correct_with_source": 91.7
+        },
+        "two_doc": {
+          "n": 18,
+          "correct_with_source": 66.7
+        },
+        "conflict": {
+          "n": 18,
+          "correct_with_source": 83.3
+        }
+      },
+      "cost_per_1000": 0.43,
+      "cost_basis": "Claude Haiku 5.5 list price, checked 2026-12-04"
+    }
+  },
+  "cloud_estimate": null,
+  "judge_agreement": {
+    "checked": 60,
+    "agree": 58,
+    "agreement_pct": 96.7,
+    "disagreements": [
+      {
+        "id": "Q111",
+        "system": "large",
+        "judge": "partly",
+        "hand": "wrong",
+        "note": "says the quote time isn't in the documents; it is (3 or 5 business days)"
+      },
+      {
+        "id": "Q115",
+        "system": "large",
+        "judge": "wrong",
+        "hand": "partly",
+        "note": "right that dump trucks are referred, max 3, and a 22-year-old is too young for heavy trucks; but the '2 years of commercial driving' rule comes from the trucking class, not this case"
+      }
+    ]
+  },
+  "search_recall": {
+    "trainval_found": 78,
+    "trainval_n": 84,
+    "test_found": 77,
+    "test_n": 84
+  },
+  "test_questions": 120,
+  "prices_checked": "2026-12-04"
+}

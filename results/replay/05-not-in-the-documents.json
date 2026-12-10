@@ -1,0 +1,18 @@
+{
+  "n": 5,
+  "shows": "not in the documents",
+  "question_id": "Q171",
+  "asked_by": "Monica Ruelas",
+  "role": "Commercial account manager",
+  "question": "Does Cumberland Wren cover golf carts?",
+  "status": "not_found",
+  "answer": "I couldn't find this in the office documents you can access. Try asking Teresa Okafor (office manager).",
+  "sources": [],
+  "seconds": 0.664,
+  "model": "qwen3:14b",
+  "judge": "declined",
+  "judge_reason": "assistant status: not_found",
+  "reference_answer": "Not in the office documents. The assistant should say so and suggest who to ask.",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}

@@ -1,0 +1,464 @@
+{
+  "small": {
+    "threshold": 0.65,
+    "val_objective": 18,
+    "val_good": 24,
+    "val_wrong": 3,
+    "val_questions": 60,
+    "grid": [
+      {
+        "t": 0.0,
+        "objective": -33,
+        "good": 23,
+        "wrong": 28
+      },
+      {
+        "t": 0.3,
+        "objective": -30,
+        "good": 24,
+        "wrong": 27
+      },
+      {
+        "t": 0.31,
+        "objective": -30,
+        "good": 24,
+        "wrong": 27
+      },
+      {
+        "t": 0.32,
+        "objective": -27,
+        "good": 25,
+        "wrong": 26
+      },
+      {
+        "t": 0.33,
+        "objective": -27,
+        "good": 25,
+        "wrong": 26
+      },
+      {
+        "t": 0.34,
+        "objective": -27,
+        "good": 25,
+        "wrong": 26
+      },
+      {
+        "t": 0.35,
+        "objective": -27,
+        "good": 25,
+        "wrong": 26
+      },
+      {
+        "t": 0.36,
+        "objective": -24,
+        "good": 26,
+        "wrong": 25
+      },
+      {
+        "t": 0.37,
+        "objective": -24,
+        "good": 26,
+        "wrong": 25
+      },
+      {
+        "t": 0.38,
+        "objective": -24,
+        "good": 26,
+        "wrong": 25
+      },
+      {
+        "t": 0.39,
+        "objective": -21,
+        "good": 27,
+        "wrong": 24
+      },
+      {
+        "t": 0.4,
+        "objective": -21,
+        "good": 27,
+        "wrong": 24
+      },
+      {
+        "t": 0.41,
+        "objective": -12,
+        "good": 30,
+        "wrong": 21
+      },
+      {
+        "t": 0.42,
+        "objective": -10,
+        "good": 30,
+        "wrong": 20
+      },
+      {
+        "t": 0.43,
+        "objective": -10,
+        "good": 30,
+        "wrong": 20
+      },
+      {
+        "t": 0.44,
+        "objective": -8,
+        "good": 30,
+        "wrong": 19
+      },
+      {
+        "t": 0.45,
+        "objective": -9,
+        "good": 29,
+        "wrong": 19
+      },
+      {
+        "t": 0.46,
+        "objective": -4,
+        "good": 30,
+        "wrong": 17
+      },
+      {
+        "t": 0.47,
+        "objective": -4,
+        "good": 30,
+        "wrong": 17
+      },
+      {
+        "t": 0.48,
+        "objective": -4,
+        "good": 30,
+        "wrong": 17
+      },
+      {
+        "t": 0.49,
+        "objective": -5,
+        "good": 29,
+        "wrong": 17
+      },
+      {
+        "t": 0.5,
+        "objective": -5,
+        "good": 29,
+        "wrong": 17
+      },
+      {
+        "t": 0.51,
+        "objective": -2,
+        "good": 30,
+        "wrong": 16
+      },
+      {
+        "t": 0.52,
+        "objective": -2,
+        "good": 30,
+        "wrong": 16
+      },
+      {
+        "t": 0.53,
+        "objective": 3,
+        "good": 31,
+        "wrong": 14
+      },
+      {
+        "t": 0.54,
+        "objective": 8,
+        "good": 32,
+        "wrong": 12
+      },
+      {
+        "t": 0.55,
+        "objective": 9,
+        "good": 31,
+        "wrong": 11
+      },
+      {
+        "t": 0.56,
+        "objective": 11,
+        "good": 31,
+        "wrong": 10
+      },
+      {
+        "t": 0.57,
+        "objective": 10,
+        "good": 30,
+        "wrong": 10
+      },
+      {
+        "t": 0.58,
+        "objective": 10,
+        "good": 28,
+        "wrong": 9
+      },
+      {
+        "t": 0.59,
+        "objective": 10,
+        "good": 28,
+        "wrong": 9
+      },
+      {
+        "t": 0.6,
+        "objective": 9,
+        "good": 27,
+        "wrong": 9
+      },
+      {
+        "t": 0.61,
+        "objective": 13,
+        "good": 27,
+        "wrong": 7
+      },
+      {
+        "t": 0.62,
+        "objective": 13,
+        "good": 27,
+        "wrong": 7
+      },
+      {
+        "t": 0.63,
+        "objective": 15,
+        "good": 25,
+        "wrong": 5
+      },
+      {
+        "t": 0.64,
+        "objective": 14,
+        "good": 24,
+        "wrong": 5
+      },
+      {
+        "t": 0.65,
+        "objective": 18,
+        "good": 24,
+        "wrong": 3
+      }
+    ]
+  },
+  "large": {
+    "threshold": 0.56,
+    "val_objective": 29,
+    "val_good": 39,
+    "val_wrong": 5,
+    "val_questions": 60,
+    "grid": [
+      {
+        "t": 0.0,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.3,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.31,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.32,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.33,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.34,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.35,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.36,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.37,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.38,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.39,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.4,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.41,
+        "objective": 21,
+        "good": 45,
+        "wrong": 12
+      },
+      {
+        "t": 0.42,
+        "objective": 23,
+        "good": 45,
+        "wrong": 11
+      },
+      {
+        "t": 0.43,
+        "objective": 23,
+        "good": 45,
+        "wrong": 11
+      },
+      {
+        "t": 0.44,
+        "objective": 25,
+        "good": 45,
+        "wrong": 10
+      },
+      {
+        "t": 0.45,
+        "objective": 24,
+        "good": 44,
+        "wrong": 10
+      },
+      {
+        "t": 0.46,
+        "objective": 26,
+        "good": 44,
+        "wrong": 9
+      },
+      {
+        "t": 0.47,
+        "objective": 26,
+        "good": 44,
+        "wrong": 9
+      },
+      {
+        "t": 0.48,
+        "objective": 26,
+        "good": 44,
+        "wrong": 9
+      },
+      {
+        "t": 0.49,
+        "objective": 25,
+        "good": 43,
+        "wrong": 9
+      },
+      {
+        "t": 0.5,
+        "objective": 25,
+        "good": 43,
+        "wrong": 9
+      },
+      {
+        "t": 0.51,
+        "objective": 25,
+        "good": 43,
+        "wrong": 9
+      },
+      {
+        "t": 0.52,
+        "objective": 25,
+        "good": 43,
+        "wrong": 9
+      },
+      {
+        "t": 0.53,
+        "objective": 27,
+        "good": 43,
+        "wrong": 8
+      },
+      {
+        "t": 0.54,
+        "objective": 28,
+        "good": 42,
+        "wrong": 7
+      },
+      {
+        "t": 0.55,
+        "objective": 25,
+        "good": 39,
+        "wrong": 7
+      },
+      {
+        "t": 0.56,
+        "objective": 29,
+        "good": 39,
+        "wrong": 5
+      },
+      {
+        "t": 0.57,
+        "objective": 28,
+        "good": 38,
+        "wrong": 5
+      },
+      {
+        "t": 0.58,
+        "objective": 25,
+        "good": 35,
+        "wrong": 5
+      },
+      {
+        "t": 0.59,
+        "objective": 27,
+        "good": 35,
+        "wrong": 4
+      },
+      {
+        "t": 0.6,
+        "objective": 26,
+        "good": 34,
+        "wrong": 4
+      },
+      {
+        "t": 0.61,
+        "objective": 24,
+        "good": 32,
+        "wrong": 4
+      },
+      {
+        "t": 0.62,
+        "objective": 26,
+        "good": 32,
+        "wrong": 3
+      },
+      {
+        "t": 0.63,
+        "objective": 25,
+        "good": 29,
+        "wrong": 2
+      },
+      {
+        "t": 0.64,
+        "objective": 24,
+        "good": 28,
+        "wrong": 2
+      },
+      {
+        "t": 0.65,
+        "objective": 22,
+        "good": 26,
+        "wrong": 2
+      }
+    ]
+  }
+}

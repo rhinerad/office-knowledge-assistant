@@ -1,0 +1,13 @@
+{
+  "wrong_answer_id": "Q168",
+  "why_this_one": "Picked by hand from the answers the judge marked wrong, because it shows the most common real-office failure: an out-of-date file. The answer itself is the model's recorded test answer, unedited.",
+  "notes": {
+    "Q168": {
+      "what_went_wrong": "The answer said Stonecrop finds remodeling contractors Acceptable. It cited the 'Carrier contacts and appetite matrix' spreadsheet, last updated 2025-03-04, which still shows the 2024 Stonecrop rule. The current Stonecrop guide (2026) says Refer to underwriter.",
+      "how_staff_would_catch_it": "The answer shows its sources with their dates. The spreadsheet is dated March 2025, a year older than the Stonecrop guide, and one click opens the sheet.",
+      "what_was_done": "In the demo recording the office manager asks the same question. The live answer is worded differently from this recorded test answer but is still wrong: it calls Stonecrop Acceptable and then also says to refer to the underwriter, again citing the out-of-date spreadsheet. She presses 'This was wrong' with a note, and it appears in the admin view under flagged answers. The fix in a real office is to update or archive the stale spreadsheet so it can't be cited again. That fix was deliberately not made here, so the scoreboard keeps counting this answer as wrong.",
+      "counted_in_scoreboard_as": "a wrong answer given confidently"
+    }
+  },
+  "live_answers_vary": "Answers in the live app can be worded differently from the recorded test run, even at temperature 0. The scoreboard grades the recorded test run."
+}

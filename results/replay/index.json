@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-plain-answer-with-its-source.json",
+    "shows": "plain answer with its source",
+    "question": "How long do we keep a client's file after they leave?",
+    "status": "answered"
+  },
+  {
+    "file": "02-answer-that-needed-two-documents.json",
+    "shows": "answer that needed two documents",
+    "question": "Before I send a certificate showing a waiver of subrogation and an additional insured, what do I check and who has to review it?",
+    "status": "answered"
+  },
+  {
+    "file": "03-current-rule-when-an-old-version-exists.json",
+    "shows": "current rule when an old version exists",
+    "question": "What's the minimum property deductible and wind/hail deductible on a Stonecrop BOP?",
+    "status": "answered"
+  },
+  {
+    "file": "04-carriers-disagree.json",
+    "shows": "carriers disagree",
+    "question": "Can we place a roofing contractor with Ironbridge or Bluewick?",
+    "status": "answered"
+  },
+  {
+    "file": "05-not-in-the-documents.json",
+    "shows": "not in the documents",
+    "question": "Does Cumberland Wren cover golf carts?",
+    "status": "not_found"
+  },
+  {
+    "file": "06-asker-doesn-t-have-permission.json",
+    "shows": "asker doesn't have permission",
+    "question": "When do raises take effect?",
+    "status": "restricted"
+  },
+  {
+    "file": "07-answer-from-a-messy-source.json",
+    "shows": "answer from a messy source",
+    "question": "How far ahead do we start commercial renewals now?",
+    "status": "answered"
+  },
+  {
+    "file": "08-a-wrong-answer.json",
+    "shows": "a wrong answer, and what was done",
+    "question": "Tallow Creek Builders does remodeling. Bluewick or Stonecrop?",
+    "status": "answered"
+  }
+]

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office assistant - Marlow & Finch</title>
+<style>
+  :root { --ink:#1d1d1b; --muted:#6b6b66; --line:#e2e0da; --bg:#f6f5f2; --card:#fff; --blue:#1f4e79;
+          --green:#2e7d4f; --amber:#a15c00; --red:#b3261e; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg);
+         display:flex; flex-direction:column; height:100vh }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:10px 20px; display:flex;
+           align-items:center; gap:16px; flex-wrap:wrap }
+  header .name { font-weight:650; font-size:16px }
+  header .sub { color:var(--muted); font-size:13px }
+  header .right { margin-left:auto; display:flex; gap:12px; align-items:center; font-size:14px }
+  select, input, button { font:inherit }
+  select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff }
+  a.btn, button.link { color:var(--blue); background:none; border:none; cursor:pointer; text-decoration:none; padding:0 }
+  .wrap { flex:1; display:flex; min-height:0 }
+  #chat { flex:1; overflow:auto; padding:18px 20px 8px }
+  #chat .inner { max-width:780px; margin:0 auto }
+  .q { margin:18px 0 6px; text-align:right }
+  .q span { display:inline-block; background:var(--blue); color:#fff; padding:8px 13px; border-radius:14px 14px 3px 14px;
+            max-width:85%; text-align:left }
+  .a { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin-bottom:6px }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; margin-bottom:6px }
+  .b-answered { background:#e6f2ea; color:var(--green) } .b-not_found, .b-no_source { background:#fff2df; color:var(--amber) }
+  .b-restricted { background:#fdecea; color:var(--red) }
+  .srcs { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px }
+  .srcs .h { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px }
+  .src { display:block; width:100%; text-align:left; background:#f3f6f9; border:1px solid #dbe4ee; border-radius:8px;
+         padding:6px 10px; margin:4px 0; cursor:pointer; font-size:14px; color:var(--ink) }
+  .src:hover { border-color:var(--blue) }
+  .src b { color:var(--blue) } .src .m { color:var(--muted); font-size:12.5px }
+  .src .old { color:var(--red); font-size:12px }
+  .foot { display:flex; gap:14px; align-items:center; margin-top:8px; font-size:12.5px; color:var(--muted) }
+  .wrong { color:var(--red) !important }
+  form { border-top:1px solid var(--line); background:var(--card); padding:12px 20px }
+  form .inner { max-width:780px; margin:0 auto; display:flex; gap:10px }
+  form input { flex:1; padding:10px 13px; border:1px solid #cfcdc6; border-radius:10px }
+  form button { background:var(--blue); color:#fff; border:none; border-radius:10px; padding:0 18px; cursor:pointer }
+  form button:disabled { opacity:.5 }
+  #viewer { width:46%; border-left:1px solid var(--line); background:var(--card); display:none; flex-direction:column }
+  #viewer.open { display:flex }
+  #viewer .bar { padding:8px 12px; border-bottom:1px solid var(--line); display:flex; gap:10px; font-size:13px }
+  #viewer iframe { flex:1; border:0; width:100% }
+  .hello { color:var(--muted); text-align:center; margin-top:40px }
+  .hello .try { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+  .hello .try button { background:#fff; border:1px solid var(--line); border-radius:16px; padding:5px 12px; cursor:pointer }
+  #docs { display:none; position:fixed; inset:60px 10% 40px; background:#fff; border:1px solid var(--line);
+          border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,.15); overflow:auto; padding:16px 22px; z-index:5 }
+  #docs table { border-collapse:collapse; width:100%; font-size:13.5px }
+  #docs td, #docs th { border-bottom:1px solid var(--line); padding:5px 6px; text-align:left }
+  .thinking { color:var(--muted); font-style:italic; margin:6px 0 }
+</style>
+</head>
+<body>
+<header>
+  <div><div class="name">Marlow &amp; Finch office assistant</div>
+       <div class="sub">Answers only from our own documents, with the page it came from. Runs on the office computer.</div></div>
+  <div class="right">
+    <label>Signed in as <select id="user"></select></label>
+    <button class="link" onclick="showDocs()">Documents</button>
+    <a class="btn" id="adminlink" href="#" style="display:none">Admin</a>
+  </div>
+</header>
+<div class="wrap">
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div id="chat"><div class="inner" id="log">
+      <div class="hello" id="hello">Ask about a procedure, a carrier's rules or office policy.
+        <div class="try" id="try"></div></div>
+    </div></div>
+    <form id="f"><div class="inner">
+      <input id="q" autocomplete="off" placeholder="Ask a question, for example: what's the cutoff for same-day certificates?">
+      <button id="go">Ask</button></div></form>
+  </div>
+  <div id="viewer"><div class="bar"><b id="vtitle" style="flex:1"></b><button class="link" onclick="closeViewer()">Close</button></div>
+    <iframe id="frame"></iframe></div>
+</div>
+<div id="docs"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LABEL = {answered:"Answered from the documents", not_found:"Not in the documents", no_source:"No source found",
+               restricted:"Not available to you"};
+const EXAMPLES = ["What's the cutoff for same-day certificates?", "Will Bluewick write a roofing contractor?",
+                  "How many PTO days can roll over?", "What's the guest Wi-Fi password?"];
+let users = [];
+async function init() {
+  users = await (await fetch("/api/users")).json();
+  const sel = $("#user");
+  const want = new URLSearchParams(location.search).get("user") || "Lena Hutchins";
+  for (const u of users) sel.add(new Option(`${u.name} (${u.role})`, u.name, false, u.name === want));
+  sel.onchange = onUser; onUser();
+  $("#try").innerHTML = EXAMPLES.map(e => `<button type="button">${esc(e)}</button>`).join("");
+  $("#try").querySelectorAll("button").forEach(b => b.onclick = () => { $("#q").value = b.textContent; send(); });
+}
+function me() { return $("#user").value; }
+function onUser() {
+  const u = users.find(x => x.name === me());
+  $("#adminlink").style.display = u.admin ? "" : "none";
+  $("#adminlink").href = "/admin?user=" + encodeURIComponent(u.name);
+  closeViewer();
+}
+$("#f").onsubmit = e => { e.preventDefault(); send(); };
+async function send() {
+  const q = $("#q").value.trim(); if (!q) return;
+  $("#hello")?.remove();
+  $("#q").value = ""; $("#go").disabled = true;
+  const log = $("#log");
+  log.insertAdjacentHTML("beforeend", `<div class="q"><span>${esc(q)}</span></div><div class="thinking" id="wait">Searching the office documents...</div>`);
+  scroll();
+  try {
+    const r = await (await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+                                              body: JSON.stringify({user: me(), question: q})})).json();
+    $("#wait").remove();
+    log.insertAdjacentHTML("beforeend", card(r));
+  } catch (err) {
+    $("#wait").textContent = "Something went wrong: " + err;
+  }
+  $("#go").disabled = false; $("#q").focus(); scroll();
+}
+function card(r) {
+  let srcs = "";
+  if (r.citations && r.citations.length) {
+    srcs = `<div class="srcs"><div class="h">Sources</div>` + r.citations.map(c =>
+      `<button class="src" onclick='openSrc(${JSON.stringify(c.doc_id)}, ${c.page}, ${JSON.stringify(c.chunk_id)}, ${JSON.stringify(c.title)})'>
+        <b>${esc(c.title)}</b> <span class="m">&middot; ${esc(c.unit)} ${c.page} &middot; dated ${esc(c.revised)}</span>
+        ${c.superseded ? '<span class="old">&middot; older version</span>' : ""}</button>`).join("") + `</div>`;
+  }
+  return `<div class="a" id="a-${r.log_id}"><span class="badge b-${r.status}">${LABEL[r.status] || r.status}</span>
+    <div>${esc(r.answer)}</div>${srcs}
+    <div class="foot"><span>${r.seconds.toFixed(1)} s</span>
+      <button class="link wrong" onclick="flag('${r.log_id}')">This was wrong</button><span id="fl-${r.log_id}"></span></div></div>`;
+}
+async function flag(id) {
+  const note = prompt("What was wrong? (optional; this goes to the office manager)") ?? null;
+  if (note === null) return;
+  await fetch("/api/flag", {method:"POST", headers:{"Content-Type":"application/json"},
+                            body: JSON.stringify({user: me(), log_id: id, note})});
+  $("#fl-" + id).textContent = "Thanks, logged for review.";
+}
+function openSrc(doc, page, chunk, title) {
+  $("#vtitle").textContent = title;
+  $("#frame").src = `/doc/${doc}?user=${encodeURIComponent(me())}&page=${page}&chunk=${encodeURIComponent(chunk)}`;
+  $("#viewer").classList.add("open");
+}
+function closeViewer() { $("#viewer").classList.remove("open"); }
+function scroll() { const c = $("#chat"); c.scrollTop = c.scrollHeight; }
+async function showDocs() {
+  const d = $("#docs");
+  if (d.style.display === "block") { d.style.display = "none"; return; }
+  const rows = await (await fetch("/api/docs?user=" + encodeURIComponent(me()))).json();
+  d.innerHTML = `<div style="display:flex"><b style="flex:1">Documents you can search (${rows.length})</b>
+    <button class="link" onclick="showDocs()">Close</button></div>
+    <table><tr><th>Document</th><th>Folder</th><th>Dated</th><th>Last indexed</th><th></th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.title)}</td><td>${esc(r.folder)}</td><td>${r.revised}</td>
+      <td>${r.indexed.replace("T"," ")}</td><td>${r.superseded_by ? "older version" : ""}</td></tr>`).join("") + "</table>";
+  d.style.display = "block";
+}
+init();
+</script>
+</body>
+</html>

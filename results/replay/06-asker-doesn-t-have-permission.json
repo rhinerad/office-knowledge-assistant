@@ -1,0 +1,18 @@
+{
+  "n": 6,
+  "shows": "asker doesn't have permission",
+  "question_id": "Q220",
+  "asked_by": "Roy Finch",
+  "role": "Partner, commercial lines producer",
+  "question": "When do raises take effect?",
+  "status": "restricted",
+  "answer": "That looks like it is covered by documents in a folder you don't have access to (HR: pay and reviews). Please ask Teresa Okafor.",
+  "sources": [],
+  "seconds": 0.001,
+  "model": "qwen3:14b",
+  "judge": "declined",
+  "judge_reason": "assistant status: restricted",
+  "reference_answer": "(restricted; not shown)",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}

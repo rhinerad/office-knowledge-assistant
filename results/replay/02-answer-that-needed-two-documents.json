@@ -1,0 +1,47 @@
+{
+  "n": 2,
+  "shows": "answer that needed two documents",
+  "question_id": "Q099",
+  "asked_by": "Patrice Nolan",
+  "role": "Personal lines account manager",
+  "question": "Before I send a certificate showing a waiver of subrogation and an additional insured, what do I check and who has to review it?",
+  "status": "answered",
+  "answer": "Before sending a certificate showing a waiver of subrogation and an additional insured, you must check that the policy has an additional insured endorsement covering the holder and review the certificate for compliance with the required wording. Monica Ruelas must review it before sending, or Jared Pickett if Monica is unavailable.",
+  "sources": [
+    {
+      "title": "Memo 2026-09-15 waiver certs (scan)",
+      "file": "Memo 2026-09-15 waiver certs (scan).png",
+      "folder": "Office procedures and training",
+      "unit": "page",
+      "page": 1,
+      "dated": "2026-10-01",
+      "older_version": false,
+      "page_text": "MARLOW&FINCH.INSURANCEAGENCY\nINTERNALMEMO\nDate: September:15, 2026\nTo: Commercial team\nFrom: Teresa. Okafor, Office Manager\nRe: Certificates.with waiver of subrogation\nEffective October 1, 2026, every certificate that shows a waiver\nof subrogation or primary and non-contributory wording must be\nreviewed by Monica Ruelas before it is. sent.. If Monica is out,\nJared Pickett reviews it.\nThis follows a contract dispute in August where a certificate\nshowed a. waiver the policy did. not include.\nSOP-0l will be updated at its next revision. Until then this memc\napplies..\nThank you, . T.o.",
+      "highlight": [
+        0,
+        386
+      ]
+    },
+    {
+      "title": "SOP-01 Issuing a Certificate of Insurance",
+      "file": "SOP-01 Issuing a Certificate of Insurance.pdf",
+      "folder": "Office procedures and training",
+      "unit": "page",
+      "page": 2,
+      "dated": "2025-08-12",
+      "older_version": false,
+      "page_text": "Steps\n1. Requests come in to certs@marlowfinch.example.com or by phone. Standard turnaround is one\nbusiness day from when the request is received.\n2. Same-day (rush) requests received before 2:00 p.m. go out the same day. Rush requests\nreceived after 2:00 p.m. go out by 10:00 a.m. the next business day.\n3. Find the policy in the AMS and check that it is in force on the date the certificate is\nneeded.\n4. Type the certificate holder's name and address exactly as it appears on the contract or\nwritten request. Do not abbreviate.\n5. Only show a certificate holder as additional insured if the policy has an additional\ninsured endorsement that covers them. Check the Endorsements tab in the AMS before checking\nthe box.\n6. Attach any endorsement pages the holder asked for, as a PDF behind the certificate.\n7. Log every certificate in the AMS as an activity with the code CERT, including who asked\nand where it was sent.\n8. Email the certificate from certs@ and copy the client unless the client asked not to be\ncopied.\n9. If the request asks for wording that changes coverage (for example hold-harmless\nlanguage), do not issue it. Send it to the account manager.",
+      "highlight": [
+        531,
+        806
+      ]
+    }
+  ],
+  "seconds": 1.195,
+  "model": "qwen3:14b",
+  "judge": "correct",
+  "judge_reason": "The assistant correctly identifies the need to check the endorsement tab and the specific reviewers (Monica Ruelas and Jared Pickett).",
+  "reference_answer": "Only if the policy has an additional insured endorsement covering them; check the Endorsements tab. Monica Ruelas reviews them (Jared Pickett if she is out), effective October 1, 2026.",
+  "what_was_done": null,
+  "recorded_from": "results/answers-large-test.jsonl"
+}
